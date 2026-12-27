@@ -3,7 +3,7 @@ import { ENCURTADORES, HOSPEDAGENS, MARCAS, RESTRITOS, type Marca } from './marc
 import { dobrar, voltar, type Plano } from './texto.ts'
 
 /** Terminações aceitas quando o endereço vem sem http. Fora desta lista, "casa.Obrigado" viraria link. */
-const TLD = new Set('com br net org gov edu app xyz top online site shop store info link live me io co vip club icu click cc tk ml ga cf gq pw ly gl gd to us uk pt es fr de it cn ru in id biz tech help pro bond cfd sbs lol monster rest buzz work support services digital cloud page dev website space fun win bid loan men party trade date racing stream download review life world today center company solutions network agency email group one bradesco lat ong tv ws la ai do ac ag am bz mobi asia onl fit cyou wiki'.split(' '))
+const TLD = new Set('example test invalid com br net org gov edu app xyz top online site shop store info link live me io co vip club icu click cc tk ml ga cf gq pw ly gl gd to us uk pt es fr de it cn ru in id biz tech help pro bond cfd sbs lol monster rest buzz work support services digital cloud page dev website space fun win bid loan men party trade date racing stream download review life world today center company solutions network agency email group one bradesco lat ong tv ws la ai do ac ag am bz mobi asia onl fit cyou wiki'.split(' '))
 const SEGUNDO_BR = new Set('com net org gov edu app blog b coop ind jus leg mil mp def eco emp tur tv art adv med log etc far flog fm g12 imb inf ong pro psi rec srv tec vet wiki dev ia social xyz sampa rio'.split(' '))
 const SEGUNDO_OUTROS = new Set('co.uk org.uk com.pt org.pt com.ar com.mx com.co co.ao com.es com.tr co.in com.au'.split(' '))
 

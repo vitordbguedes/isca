@@ -1,0 +1,86 @@
+# Escritas para o projeto a partir de roteiros descritos por fontes públicas (Febraban, Banco Central, OAB, Serpro, BioCatch).
+# Nenhuma foi copiada de uma conversa real. Formato: família|canal|texto
+familia|whatsapp|Oi mãe, meu celular caiu na água e tive que levar pra assistência. Esse é meu número provisório, salva aí
+familia|whatsapp|Pai, sou eu. Troquei de número, pode apagar o antigo. Tá ocupado agora? Preciso de um favor
+familia|whatsapp|Mãe consegue pagar um boleto pra mim? O app do meu banco não abre no celular novo, amanhã cedo eu te devolvo
+familia|whatsapp|Oi tia, é o Lucas. Mudei de número. Consegue me emprestar 1.450 até amanhã? Meu limite do Pix estourou
+familia|whatsapp|Vó, sou seu neto, esse é meu número novo. Não conta pra minha mãe que quero fazer surpresa, mas preciso de um pix de 800
+familia|whatsapp|Amiga, bloquearam minha conta. Faz esse pix de 680 pra mim? A chave é do meu marido, te mando de volta segunda
+familia|whatsapp|Filho, estou sem o meu aparelho. Transfere 2.300 pra esse fornecedor que está esperando na porta, depois te explico
+familia|whatsapp|Boa tarde pai, to com numero novo pq o outro chip queimou. Me chama aqui, é urgente
+central|sms|Compra aprovada R$ 2.849,90 em ELETRO CENTER. Se não reconhece, ligue agora 0800 000 0000 e cancele
+central|whatsapp|Aqui é do setor antifraude do seu banco. Identificamos uma tentativa de Pix de R$ 4.990. Para cancelar, informe o código que acabou de chegar por SMS
+central|whatsapp|Boa tarde, sou Ricardo da central de segurança. Sua conta foi acessada em outro aparelho. Não desligue o celular e não vá até a agência, vou te passar o passo a passo
+central|sms|BANCO INFORMA: Pix de R$ 1.799,00 agendado para hoje. Caso desconheça, cancele pelo telefone 4000 0000
+central|whatsapp|Para proteger seu saldo, transfira o valor para a conta segura que abrimos em seu nome. O gerente acompanha até o final
+central|whatsapp|Senhor, preciso que instale o módulo de proteção que vou enviar por aqui. Sem ele o estorno não é liberado
+central|sms|Seu cartão foi clonado. Um motoboy do banco vai passar hoje para recolher o cartão. Corte ao meio e entregue com a senha anotada
+central|whatsapp|Sou da equipe de prevenção a fraudes. Abra o aplicativo, compartilhe a tela comigo e vamos bloquear a transação juntos
+advogado|whatsapp|Bom dia! Aqui é do escritório que cuida do seu processo. Saiu a liberação do valor de R$ 38.420,00. Para o alvará é preciso pagar as custas de R$ 1.280,00 por Pix ainda hoje
+advogado|whatsapp|Ótima notícia, sua causa foi ganha! O juiz liberou o pagamento. Me confirma seu CPF e a conta para depósito, com foto do cartão
+advogado|whatsapp|Dr. Henrique falando. Troquei de número. Seu precatório foi aprovado, falta só recolher o imposto antes das 16h para não perder o prazo
+advogado|whatsapp|O oficial de justiça está com sua intimação. Para evitar a penhora, faça o depósito da fiança nesta chave e me envie o comprovante
+advogado|whatsapp|Seu processo trabalhista tem audiência de liberação por vídeo hoje. Entre no link, abra o app do banco e compartilhe a tela para validar o recebimento
+advogado|sms|TRIBUNAL DE JUSTICA: consta mandado em seu CPF. Regularize em <URL> no prazo de 24h
+advogado|whatsapp|O processo corre em segredo de justiça, não comente com ninguém. O valor sai em 2 horas assim que a taxa cartorária de R$ 640 for paga
+entrega|sms|Sua encomenda está retida na alfândega. Pague a taxa de R$ 37,90 em <URL> para liberar a entrega
+entrega|sms|CORREIOS: tentativa de entrega sem sucesso. Atualize seu endereço em <URL> ou o objeto será devolvido
+entrega|whatsapp|Olá, sou o entregador. Seu pacote precisa de confirmação, me passa o código que chegou no seu celular
+entrega|sms|Objeto tributado: pagamento pendente de R$ 28,75. Último dia para regularizar: <URL>
+entrega|whatsapp|Seu pedido não coube no baú e houve taxa adicional de R$ 6,90. Paga no link que eu já subo aí: <URL>
+entrega|sms|Remessa internacional bloqueada por falta de CPF. Informe os dados em <URL> em até 48h
+entrega|whatsapp|Oi, sou o motoboy, a maquininha deu erro e cobrou a menos. Passa o cartão de novo na porta, por favor, é só a taxa de entrega
+emprego|whatsapp|Olá! Vimos seu currículo e temos uma vaga de meio período. Avalie produtos pelo celular e ganhe de R$ 200 a R$ 900 por dia. Me chama no Telegram
+emprego|whatsapp|Trabalho em casa: curta 3 vídeos e receba R$ 15 na hora por Pix. Vagas limitadas, responda QUERO
+emprego|whatsapp|Parabéns, você completou as tarefas do dia! Para sacar R$ 1.260, deposite R$ 300 e libere o nível VIP
+emprego|whatsapp|Sua contratação foi aprovada. Falta pagar R$ 85 do exame admissional por Pix para começar na segunda
+emprego|sms|RH: voce foi pre selecionado. Salario R$ 4.800 home office. Cadastre-se hoje em <URL>
+emprego|whatsapp|Somos parceiros de grandes lojas e estamos recrutando 20 pessoas. Só precisa de um celular e 30 minutos por dia. Entre no grupo <URL>
+emprego|whatsapp|Oi, aqui é a Júlia do recrutamento. Preciso de foto do RG frente e verso, selfie e dados bancários para gerar seu contrato
+investimento|whatsapp|Nosso robô faz 5% ao dia sem risco. Comece com R$ 200 e veja o lucro cair na conta. Restam 7 vagas no grupo
+investimento|whatsapp|Eu também desconfiava, mas já saquei R$ 12.400. Fala com a minha mentora, ela te ensina tudo pelo Telegram
+investimento|whatsapp|Pix em dobro: mande R$ 100 e receba R$ 200 em 10 minutos. Já são mais de 3 mil pessoas pagas hoje
+investimento|whatsapp|Sua conta na plataforma tem lucro de R$ 48.900. Para sacar é preciso pagar 15% de imposto antecipado
+investimento|whatsapp|Moeda nova que vai multiplicar por 10 até sexta. Compre antes do anúncio oficial, informação confidencial
+investimento|email|Seu consultor reservou uma cota exclusiva com rendimento garantido de 4% ao mês. Transfira hoje para não perder a condição
+premio|sms|Parabens! Seu numero foi sorteado e voce ganhou um iPhone. Resgate em <URL> ate as 18h
+premio|sms|Você tem valores a receber: R$ 3.482,16 liberados no seu CPF. Consulte e saque em <URL>
+premio|whatsapp|Aniversário da loja! Responda 3 perguntas, compartilhe com 10 amigos e ganhe um vale-compras de R$ 500 <URL>
+premio|sms|RECEITA FEDERAL: restituicao liberada para seu CPF. Confirme os dados bancarios em <URL>
+premio|whatsapp|Você foi escolhido para receber uma cesta de Natal da marca. Pague só o frete de R$ 19,90 no link <URL>
+premio|sms|Auxilio extra de R$ 1.200 disponivel. Prazo final hoje. Solicite em <URL>
+premio|whatsapp|Seu CPF foi contemplado na indenização por vazamento de dados. Para receber, informe a chave Pix e pague a taxa de liberação
+pontos|sms|Seus 74.320 pontos vencem hoje. Troque por produtos em <URL>
+pontos|sms|CARTAO: ultimo dia para resgatar 58.900 pontos ou perdera o saldo. Acesse <URL>
+pontos|email|Suas milhas expiram em 24 horas. Entre com a senha do cartão e converta em dinheiro na conta
+pontos|sms|Livelo: 91.200 pontos expirando. Resgate agora e evite perder: <URL>
+cadastro|sms|Seu acesso ao aplicativo expira hoje. Atualize o token de seguranca em <URL> e evite o bloqueio
+cadastro|sms|CONTA SUSPENSA por falta de atualizacao cadastral. Regularize em <URL>
+cadastro|email|Detectamos um login novo na sua conta. Se não foi você, confirme sua senha atual em <URL> para manter o acesso
+cadastro|sms|GOV.BR: sua conta sera rebaixada por pendencia no CPF. Valide a biometria facial em <URL>
+cadastro|sms|CNH suspensa por acumulo de pontos. Consulte e recorra em <URL> antes do bloqueio
+cadastro|whatsapp|Seu WhatsApp será desativado em 12 horas por violar as regras. Envie o código de 6 números que você recebeu para confirmar que é você
+cadastro|sms|INSS: beneficio bloqueado por falta de prova de vida. Faça agora em <URL>
+cadastro|email|Sua caixa de e-mail está cheia e será encerrada. Clique em <URL> e entre com seu usuário e senha
+boleto|email|Segue a segunda via da sua fatura com desconto de 40% para pagamento por Pix hoje. A chave mudou, use a nova
+boleto|sms|Energia: corte programado para hoje por falta de pagamento. Evite pagando em <URL>
+boleto|sms|IPVA 2026 com 70% de desconto somente hoje. Gere o Pix em <URL>
+boleto|whatsapp|Nosso banco está em manutenção, por isso a mensalidade deste mês deve ser paga nesta chave Pix no nome do tesoureiro
+boleto|sms|Multa de pedagio em aberto. Pague R$ 18,40 em <URL> e evite pontos na CNH
+boleto|email|Prezado cliente, sua linha será negativada em 24h. Quite o débito no boleto anexo e evite protesto
+boleto|sms|Seu nome sera incluido no SPC amanha. Acordo com 92% de desconto so hoje: <URL>
+pix-errado|whatsapp|Boa noite, fiz um Pix de R$ 750 pra você sem querer. Pode me devolver nessa chave aqui? É da minha esposa
+pix-errado|whatsapp|Moço, pelo amor de Deus, caiu 1.200 na sua conta por engano. É o dinheiro do aluguel. Devolve nesse outro número
+pix-errado|whatsapp|Te mandei o comprovante, olha. Mandei pra chave errada. Se não devolver vou ter que registrar ocorrência
+suporte|whatsapp|Olá, sou do suporte do marketplace. Seu anúncio foi vendido! Para receber, confirme o código de verificação que enviamos por SMS
+suporte|whatsapp|Seu pagamento está retido na plataforma. Clique em <URL> e informe os dados do cartão para liberar o valor da venda
+suporte|email|Seu computador está infectado. Ligue para o suporte técnico e permita o acesso remoto para remover o vírus
+suporte|whatsapp|Aqui é da operadora, vamos aumentar sua internet de graça. Me fala o código que chegou por mensagem para eu ativar
+suporte|sms|Seu perfil recebeu denuncia e sera excluido em 24h. Conteste em <URL>
+saude|whatsapp|Aqui é do hospital. O plano não cobriu o exame da sua mãe e precisamos do depósito de R$ 2.900 agora para não atrasar a cirurgia
+saude|whatsapp|Sou o médico de plantão. O paciente precisa de um medicamento de urgência que o convênio não libera. Faça o Pix e depois pedimos reembolso
+loja|whatsapp|Últimas 3 geladeiras com 80% OFF, só no Pix e só até meia-noite. Finalize em <URL>
+loja|sms|Queima de estoque: TV 55 por R$ 499. Pague no Pix e receba amanha <URL>
+loja|whatsapp|Seu carrinho foi reservado com desconto secreto. Pagamento apenas por Pix para CPF do gerente
+amor|whatsapp|Meu amor, comprei um presente e mandei do exterior, mas ficou preso na alfândega. Pode pagar a taxa? Quando eu chegar te devolvo tudo
+amor|whatsapp|Tenho suas fotos e a lista dos seus contatos. Pague R$ 3.000 por Pix em 2 horas ou mando para todo mundo

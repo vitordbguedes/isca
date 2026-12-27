@@ -1,0 +1,115 @@
+# Escritas para o projeto: conversa comum, trabalho, serviço e aviso de empresa, inclusive as que mais se parecem com golpe.
+# Nenhuma foi copiada de uma conversa real. Formato: família|canal|texto
+casa|whatsapp|Oi, chego umas 19h. Quer que eu leve pão?
+casa|whatsapp|Mãe, o Pedro já almoçou e está fazendo a lição. Beijo
+casa|whatsapp|Pai, amanhã você consegue me buscar na rodoviária às 7h?
+casa|whatsapp|Filha, deixei a chave com o porteiro. Não esquece de trancar o portão
+casa|whatsapp|Amor, passa no mercado e pega leite e café, por favor
+casa|whatsapp|Vó, domingo tem almoço aqui em casa. A senhora vem com a tia?
+casa|whatsapp|Tio, feliz aniversário! Muita saúde e muitos anos de vida
+casa|whatsapp|Cheguei bem, o voo atrasou um pouco mas deu tudo certo
+casa|whatsapp|Mãe, meu celular está descarregando, te ligo quando chegar em casa
+casa|whatsapp|Você viu onde ficou o controle da TV? Já procurei na sala inteira
+dinheiro|whatsapp|Racha do churrasco deu 42 pra cada. Meu Pix é o de sempre, sem pressa
+dinheiro|whatsapp|Te mandei os 60 do jantar, confere aí se caiu
+dinheiro|whatsapp|Oi, consegue me passar o valor do presente da Carla? Pode ser semana que vem
+dinheiro|whatsapp|Mãe, te devolvi o dinheiro da passagem hoje, obrigada pela ajuda
+dinheiro|whatsapp|O aluguel deste mês ficou em 1.850, igual ao anterior. Vence dia 5, como sempre
+dinheiro|whatsapp|Fechei a conta da viagem: 310 por pessoa, planilha no grupo. Quem puder acertar até sexta ajuda
+dinheiro|whatsapp|A diarista confirmou quinta. São 180, eu deixo em dinheiro na mesa
+dinheiro|whatsapp|Oi, é a Renata do 72. O gás foi 96, pode me passar quando der
+trabalho|whatsapp|Bom dia, a reunião das 10h passou para as 11h. Mesma sala
+trabalho|whatsapp|Consegue revisar a apresentação até o fim da tarde? Está na pasta do projeto
+trabalho|email|Segue a ata da reunião de ontem. Se faltar algo, me avisem até quarta
+trabalho|whatsapp|O cliente aprovou a proposta! Amanhã a gente alinha os próximos passos
+trabalho|whatsapp|Preciso da nota fiscal de novembro para fechar o mês. Manda no e-mail do financeiro, por favor
+trabalho|whatsapp|Hoje vou trabalhar de casa, qualquer coisa me chama aqui
+trabalho|email|Pessoal, o sistema fica fora do ar no sábado das 8h às 12h para manutenção
+trabalho|whatsapp|Você consegue cobrir meu turno na sexta? Troco pelo seu de domingo
+trabalho|email|Olá, recebemos sua inscrição para a vaga. O próximo passo é uma conversa de 30 minutos. Você tem horário na terça?
+trabalho|email|Obrigado por participar do processo seletivo. Desta vez seguimos com outra pessoa, mas guardamos seu currículo
+escola|whatsapp|Senhores pais, a reunião do 5º ano será na quinta às 18h30, no auditório
+escola|whatsapp|Lembrete: amanhã é dia de levar o livro de ciências e o casaco do uniforme
+escola|email|A mensalidade de março já está disponível no portal do aluno, com vencimento no dia 10
+escola|whatsapp|Bom dia, o Davi está com febre. A senhora consegue vir buscar?
+escola|whatsapp|As matrículas para 2027 abrem na segunda. Passe na secretaria com os documentos quando puder
+predio|whatsapp|Prezados condôminos, a caixa d'água será lavada na terça, das 9h às 13h. Reservem água
+predio|whatsapp|Chegou encomenda para o apartamento 34. Está na portaria
+predio|email|O boleto do condomínio de abril foi enviado junto com a prestação de contas. Dúvidas com a administração
+predio|whatsapp|Vizinha, seu carro está com o farol aceso
+saude|sms|Lembrete: sua consulta com a Dra. Marina é amanhã, 14h20. Responda 1 para confirmar ou 2 para remarcar
+saude|sms|Seus exames ficaram prontos. Retire na recepção ou veja no aplicativo do laboratório
+saude|whatsapp|Oi, aqui é da clínica. Podemos passar seu horário de quinta para as 15h?
+saude|sms|Campanha de vacinação contra a gripe até 31/05 nos postos de saúde. Leve documento e carteira de vacina
+saude|whatsapp|Boa tarde, a receita da sua mãe está pronta e pode ser retirada até sexta
+saude|sms|Sua sessão de fisioterapia foi confirmada para 08/06 às 9h. Chegue 10 minutos antes
+codigo|sms|482913 é o seu código de verificação. Não compartilhe com ninguém
+codigo|sms|Seu código de acesso é 7734. Ele vale por 5 minutos. Nunca pedimos este código por telefone
+codigo|sms|G-204817 é seu código de confirmação do Google
+codigo|sms|Use 559201 para confirmar a compra de R$ 89,90 no cartão final 4410. Se não foi você, não informe o código a ninguém
+codigo|sms|Código para trocar a senha: 302114. Se não pediu, ignore esta mensagem
+banco|sms|Compra aprovada no cartão final 4410: R$ 57,80 em PADARIA CENTRAL, 12/03 às 08:14
+banco|push|Você recebeu um Pix de R$ 120,00 de Marcos A.
+banco|push|Pix enviado: R$ 45,00 para Mercado do Bairro
+banco|sms|Não reconhece a compra de R$ 312,00 no cartão final 4410? Abra o app e toque em Contestar. Não enviamos links
+banco|push|Sua fatura fechou em R$ 1.284,55 e vence dia 10. Veja os detalhes no app
+banco|sms|Bloqueamos seu cartão final 4410 por segurança. Para desbloquear, abra o aplicativo do banco ou ligue para o número no verso do cartão
+banco|sms|Por segurança, seu novo aparelho só fará Pix acima de R$ 200 depois de 24 horas. Você acompanha tudo no app
+banco|email|O informe de rendimentos de 2025 já está no seu app, em Perfil, Documentos
+banco|sms|Golpe na praça: não ligamos pedindo senha, código ou transferência. Se receber uma ligação assim, desligue
+banco|push|Seu limite do cartão aumentou para R$ 3.200. Se preferir o valor antigo, ajuste no app
+banco|sms|O débito automático da conta de luz, R$ 143,20, foi realizado hoje
+entrega|sms|Seu pedido 48219 saiu para entrega e chega hoje até as 18h
+entrega|sms|Entregamos seu pedido 48219 às 15h42. Quem recebeu: portaria
+entrega|sms|Não encontramos ninguém no endereço. Vamos tentar de novo amanhã, sem custo
+entrega|push|O entregador está a 5 minutos. Encontre com ele na portaria
+entrega|sms|Seu pacote está na agência da Rua das Flores, 210. Retire até 20/04 com documento
+entrega|whatsapp|Oi, sou o entregador, estou na portaria com seu pedido. Pode descer?
+entrega|push|Seu pedido foi confirmado pelo restaurante e fica pronto em 25 minutos
+entrega|email|Compra internacional: o imposto do pedido 77310 já foi pago na hora da compra. Você não precisa fazer nada
+loja|sms|A loja abre neste domingo, das 14h às 20h. Estacionamento grátis nas primeiras 2 horas
+loja|push|Chegou seu tamanho: a camisa que você salvou voltou ao estoque
+loja|email|Sua troca foi aprovada. O vale de R$ 129,90 já está na sua conta da loja e vale por 12 meses
+loja|push|Semana do consumidor: até 30% em eletrodomésticos no app, de 10 a 16 de março
+loja|sms|Cupom BEMVINDO10: 10% na primeira compra, válido até 30/06. Digite o endereço da loja no navegador e use no carrinho
+loja|email|Você deixou um tênis no carrinho. Ele continua lá, com o mesmo preço de ontem
+loja|whatsapp|Olá! Seu óculos ficou pronto. A loja funciona até as 19h, traga o comprovante
+loja|push|Seus pontos: 1.240. Você ganhou 80 pontos na última compra
+loja|email|Obrigada pela compra! A nota fiscal está anexa e a garantia vai até março de 2027
+conta|sms|Sua conta de luz de março é R$ 143,20 e vence em 15/03. Está no aplicativo e no débito automático
+conta|sms|Aviso de manutenção: sua rua ficará sem energia no dia 14, das 8h às 11h. Já avisamos os serviços essenciais
+conta|sms|Falta de água programada para sábado no seu bairro. A normalização é prevista para a noite
+conta|email|Sua fatura de internet chegou: R$ 99,90, vence em 20/05. O valor é o mesmo do mês passado
+conta|sms|Ainda não vimos o pagamento da fatura de abril, R$ 99,90. Se já pagou, desconsidere. Segunda via no app, em Faturas
+conta|sms|Sua fatura de R$ 212,00 venceu em 05/04. Para negociar, abra o app ou venha até uma loja. Não enviamos boleto por mensagem
+conta|email|O contrato do seu seguro renova em 30 dias. Se não quiser renovar, avise pelo app até lá
+governo|sms|Defesa Civil: chuva forte com risco de alagamento nas próximas horas. Evite áreas baixas. Emergência 199
+governo|sms|Eleições: seu local de votação mudou. Consulte no aplicativo e-Título antes de sair de casa
+governo|sms|Seu agendamento no Poupatempo é dia 22/05 às 10h40. Leve documento original
+governo|sms|Sua CNH vence em 45 dias. A renovação pode ser iniciada no aplicativo da carteira digital
+governo|email|Sua declaração foi recebida. Acompanhe o processamento no portal e-CAC, com a sua conta gov.br
+viagem|push|Check-in liberado para o voo das 6h40. Seu assento é 14C
+viagem|sms|Seu portão mudou para o 212. O embarque começa às 6h05
+viagem|email|Sua reserva 90231 está confirmada para 12/07, com café da manhã. O pagamento é no hotel
+viagem|sms|O ônibus das 22h sai da plataforma 14. Chegue com 30 minutos de antecedência
+servico|whatsapp|Oi, aqui é o eletricista. Consigo passar hoje às 16h ou amanhã cedo, o que fica melhor?
+servico|whatsapp|O orçamento da pintura ficou em 2.400, material incluso. Metade no começo e metade no fim, pode ser?
+servico|whatsapp|Seu carro ficou pronto. Trocamos o óleo e as pastilhas, total 640. Fechamos às 18h
+servico|whatsapp|Bom dia! Confirmando o corte de cabelo às 11h. Se não puder vir, me avisa
+servico|whatsapp|O bolo de sábado está encomendado. Retirada a partir das 10h, falta só me dizer o nome para a plaquinha
+servico|whatsapp|Oi, é o Jonas da academia. Sentimos sua falta! Quer remarcar a avaliação para esta semana?
+assinatura|email|Sua assinatura renova em 3 dias por R$ 34,90. Para mudar ou cancelar, entre em Conta no app
+assinatura|email|O pagamento da assinatura não passou. Atualize o cartão nas configurações do app quando puder
+assinatura|push|Episódio novo da série que você acompanha já está disponível
+urgente|whatsapp|Corre, o jogo já começou!
+urgente|whatsapp|Urgente: alguém tem um carregador de notebook para emprestar na sala 3?
+urgente|whatsapp|Me liga quando puder, é sobre o presente do pai. Não conta pra ele
+urgente|whatsapp|Estou no hospital com a vó, ela está bem, foi só um susto. Depois te conto
+urgente|whatsapp|Última chamada para a carona, saio em 10 minutos
+grupo|whatsapp|Bom dia, grupo! Que a semana seja leve para todo mundo
+grupo|whatsapp|Alguém indica um encanador bom na zona norte?
+grupo|whatsapp|Parabéns pela formatura, Bia! Você merece demais
+grupo|whatsapp|Quem ganhou o bolão ontem?
+grupo|whatsapp|Pessoal, link da chamada de vídeo é o mesmo da semana passada
+grupo|whatsapp|O sorteio do amigo secreto saiu. Cada um viu o seu no papelzinho, não conta pra ninguém
+grupo|whatsapp|Gente, cuidado: estão mandando mensagem falando que ganhei prêmio. Não cliquem, não fui eu

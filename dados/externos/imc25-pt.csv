@@ -1,0 +1,211 @@
+id,rotulo,tipo,vezes,texto
+imc-000,golpe,delivery,1,"Desculpe, nao conseguimos encontra-lo hoje (<DATE_TIME>). Como nao havia ninguém em casa, <NAMED_ENTITY> sua entrega aqui. <URL>"
+imc-001,golpe,delivery,1,"Tentamos entregar a sua encomenda hoje dia <DATE_TIME>. Como nao <NAMED_ENTITY> em casa, <NAMED_ENTITY> <URL>"
+imc-003,golpe,spam,1,"Parabns por <NAMED_ENTITY> para um emprego de meio periodo online, 300,00 por dia, entre em c ontato comigo WS:"
+imc-004,golpe,spam,1,"Parabns por <NAMED_ENTITY> para um emprego de meio periodo online, 5000BRL por dia, entre em contato comigo WS: <URL> <DATE_TIME>"
+imc-005,legitima,others,1,High wildfire risk in <LOCATION>. Dont use fire in rural areas / <LOCATION>. Nao use fogo em espaco rural. Info <PHONE_NUMBER>
+imc-006,golpe,banking,1,<NAMED_ENTITY> a sua conta MB WAY foi temporariamente bloqueada. Para efetuar o desbloqueio aceda: <URL>
+imc-007,golpe,delivery,1,CTT posta A sua encomenda nao foi entregue em <DATE_TIME> devido ao nao pagamento do imposto de 2.90?. Siga as instrucoes: <URL>
+imc-008,legitima,others,2,Codigo do WhatsApp: 629-790 Ou toque neste link para verificar seu numero: <URL> Nao compartilhe este codigo
+imc-009,golpe,delivery,1,Tentamos entregar a sua encomenda hoje dia <DATE_TIME>. Como nao <NAMED_ENTITY> em casa voce deve reagendar aqui <URL>
+imc-010,golpe,others,2,Universo: <LOCATION> cliente sua conta sera suspensa no dia <DATE_TIME> por motivos de seguranca atualize seus dados para evitar suspensao: <URL>
+imc-012,golpe,banking,3,EuroBIC: PIN e Cartao de Deb/Cred foram bloqueados. Atualize agora seu aplicativo EuroBIC em
+imc-013,golpe,banking,2,NOVOBANCO0: Compra suspeita identificada. PIN e Cart. de Deb/ Cred desactivados temporariamente. <NAMED_ENTITY> em <URL> e <NAMED_ENTITY>.
+imc-014,golpe,banking,1,Chave de acesso da Revolut - Nunca partilhe a sua chave de acesso. <NAMED_ENTITY> no link : <URL>
+imc-016,golpe,delivery,1,<NRP> : A entrega da sua encomenda recente foi atrasada devido a encargos <DATE_TIME> por favor verifique abaixo :
+imc-018,golpe,others,1,EDP Comercial: O valor da sua fatura nao foi debidata. Evite corte ate 23:00 de <DATE_TIME> regularizando o valor em falta utilizando a referencia Multibanco abaixo: Entidad: 12101 Referencia: <REF> Montante: 163.66
+imc-019,golpe,delivery,1,Caro(a) cliente a sua encomenda LV2351199921CN encontra-se retida <NAMED_ENTITY>. Atualize as informacoes com a maior brevidade possivel e efetue o pagamento. Acesse: <URL>
+imc-020,golpe,others,1,NETFLIX : A sua conta é limitada por favor actualize a sua informacao segundo o link abaixo :
+imc-021,golpe,banking,2,NB Alerta: Compra suspeita identificada. PIN e Cart. <NAMED_ENTITY>/Cred desactivados temporariamente. Aceda em <URL> e <NAMED_ENTITY>.
+imc-022,golpe,banking,1,Compra online R$98825 aprovada. <LOCATION> reconheca acesse agora http://<IP_ADDRESS>/compr...
+imc-023,golpe,banking,1,- Seus cartoes foram desactivados. Efectue sua activacao <NAMED_ENTITY>
+imc-024,golpe,banking,2,Binance: Conforme regulamentacao local atualize para web3.0 ata <DATE_TIME> para evitar bloqueio da sua conta.
+imc-025,golpe,banking,6,EuroBIC: PIN e Cartao de Deb/Cred foram bloqueados. Atualize agora seu aplicativo EuroBIC em <URL>
+imc-026,golpe,delivery,1,DHL : seu pacote está preso em nosso centro de distribuição. Siga as instruções :
+imc-027,golpe,banking,2,Binance: Conforme regulamentacao local atualize para web3.0 ata 5 de junho para evitar bloqueio da sua conta.
+imc-028,legitima,others,2,<NAMED_ENTITY> ouviu falar em smishing? É o golpe via SMS que contém link falso para roubar dados. O Bradesco não solicita senhas <NAMED_ENTITY> a links por SMS. Veja as #DicasBradesco.
+imc-029,golpe,others,1,Energia de Portugal: Informamos que a taxa de regularizacao da sua fatura nao foi debitada. Regularize o montante em falta utilizando a referencia Multibanco abaixo: Entidade: 21800 Referencia: <US_BANK_NUMBER> Montante: 18.35
+imc-030,golpe,hey mum/dad,1,Olá mãe! <NAMED_ENTITY> o écran e precisei deixá-lo na assistência técnica ainda vão ver se o seguro consegue meter para arranjo. Para já estou com esse número provisório até o meu telemóvel estar pronto. Mantenha o contacto aqui ok?
+imc-031,golpe,banking,2,Alguma atividade nao usual foi detetada recentemente na sua conta reveja os seus detalhes aqui: <NAMED_ENTITY>
+imc-032,golpe,banking,2,Chave de acesso da Revolut - 919-567. Nunca partilhe a sua chave de acesso. <NAMED_ENTITY> no link : <URL>
+imc-033,golpe,banking,1,BRADA -Compra aprovada com successo hoje nas <NAMED_ENTITY> no valor de R$3.77000 P/ obter mais informacoes ligue: <PHONE_NUMBER>
+imc-034,golpe,others,1,EDP Comercial: O valor da sua fatura nao foi debitada. Evite corte ate 23:00 de <DATE_TIME> regularizando o valor em falta utilizando a referencia Mult Banco abaixo: Entidade: 12101 Referencia: <REF> Montante: 163.66
+imc-035,golpe,others,1,NETFLIX : A sua conta é limitada por favor actualize a sua informacao seguindo o link abaixo :
+imc-036,golpe,banking,1,Compra online R$98825 aprovada. <LOCATION> reconheca acesse agora http://<IP_ADDRESS>/comp...
+imc-037,golpe,banking,1,Seus carteoes foram desactivados. Efectue sua activacao <NAMED_ENTITY>
+imc-038,golpe,banking,1,<URL>d: Sua Compra de R$3.98000 dia 22/06 foi realizada em WALMART*BR. Para mais informacoes <PHONE_NUMBER>
+imc-040,golpe,others,1,Liquide valores em atraso evite corte da sua eletricidade partir de <DATE_TIME> Ent - 21 800 Ref - <REF> Valor 120.90 EUR
+imc-041,golpe,hey mum/dad,1,Olá mãe! <NAMED_ENTITY> o ecrã e precisei deixá-lo na assistência técnica ainda vão ver se o seguro consegue meter para arranjo. Para já estou com esse número provisório até o meu telemóvel estar pronto. Mantenha o contacto aqui ok?
+imc-042,golpe,banking,2,"SANTANDER INFORMA: Acesso ao app expira em 3 dias, valide <NAMED_ENTITY>."
+imc-043,golpe,banking,1,"BB <NAMED_ENTITY>: <LOCATION> cliente, evite o bloqueio imediato do seu cartao e senhas acesse:<URL> ou procure sua agencia."
+imc-044,golpe,banking,1,"Prezado(a) cliente S**********, voce tem um procedimento de atualizaçâo cadastral pendent."
+imc-045,golpe,banking,4,<NAMED_ENTITY>: Acesso Inactivo - Adesao Obrigatoria do SMSCODE: Acesse: Toque para carregar pré-visualização
+imc-046,golpe,banking,1,"Santander Informa: Prezado(a) cliente, Cartao de Seguridad On-line expirado. <NAMED_ENTITY> bloqueio de sua conta. Regularize acessando:"
+imc-047,golpe,banking,1,"SANTANDER INFORMA: Seu CARTAO CHAVE Expirou, ative-o e evite Bloqueio em sua Conta Acesse:"
+imc-048,golpe,banking,2,"BB INFORMA: para continuar usando sua conta e preciso a liberacao de seu smartphone, acesse <URL> e libere agora."
+imc-049,golpe,banking,2,"Prezado(a) cliente S*******, voce tem um procedimento de atualização cadastral pendente. Evite o bloqueio de sua conta acessando m-mobile-****.es"
+imc-050,golpe,banking,9,"Prezado(a) cliente S********, voce tem um procedimento de atualiza¿ao cadastral pendente. Evite o bloqueio de sua conta acessando m-mobile-********.es"
+imc-051,golpe,banking,1,SANTANDER INFORMA: Por motivo de seguranca seu acesso foi bloqueado. Para efetuar o desbloqueio acesse <URL>
+imc-052,golpe,banking,2,BB informa: Voce agora e um cliente BB ESTILO acesse agora <URL> confirme sua adesao e descubra as vantagens que apenas o BB ESTILO te oferece
+imc-053,golpe,banking,1,"Santander SMS: Processo de atualizacao digital ainda nao foi executado em sua conta. Evite bloqueios, atualize agora! Acesse: <URL>"
+imc-054,golpe,banking,1,"Santander informa: <LOCATION> cliente, cartao chave de seguranca expirado, para regularizacao acesse: <URL>"
+imc-055,golpe,banking,1,"Itau informa: atualizacao digital ainda nao foi executado em sua conta. Evite bloqueios, atualize agora! Acesse: <URL>"
+imc-056,golpe,banking,1,"Banco do Brasil: Senha bloqueada por medida de segurança em <DATE_TIME> 15:43:29. Para efetuar o desbloqueio, acesse <URL>"
+imc-057,golpe,banking,1,Seguranca Santander: Cartao de Seguranca Online expirado compareca a sua agencia ou acesse para validar: <URL>
+imc-058,golpe,banking,1,Seguranca Santander:Cartao de Segurança On-line Cancelado Procure sua <NAMED_ENTITY> para Validar com <NAMED_ENTITY>:
+imc-059,golpe,banking,1,"BB informa: Prezado(a) cliente, evite o <NAMED_ENTITY>, acesse: <URL> ou procure sua agencia."
+imc-060,golpe,banking,2,Santander informa Bloqueio preventivo de seguranca devido a falta de atualizacao de sua conta. Saiba mais em:
+imc-061,golpe,banking,1,"Comunicado Banco Santander: Prezado(a) Cliente, evite o bloqueio de sua conta acesse: <URL> e regularize seus dados."
+imc-062,golpe,banking,1,<NAMED_ENTITY>: Acesso Inactivo - Adesão Obrigatória do SMSCODE: Acesse: Toque para carregar pré-visualização
+imc-063,golpe,banking,1,ITAU: CLIQUE E ACESSE O LINK ABAIXO PARA ATUALIZACAO ITAU HOME BANKING
+imc-064,golpe,banking,1,"Seguranca Santander: Evite o <NAMED_ENTITY>, atualize seu cadastro obrigatorio em <URL> S=!–"
+imc-065,golpe,banking,1,"SANTANDER: Prezado(a) Cliente <PHONE_NUMBER> evite MULTA R$ 48,10 e CANCELAMENTO de seu ACESSO. Acesse e atualize seus Dados N <PHONE_NUMBER>"
+imc-066,golpe,banking,1,Banco Bradesco: alerta o Token no app expirou! acesse <URL> e sincronize mantendo servicos de pagamentos e transferencias ativo
+imc-067,golpe,banking,1,"BANCO DO BRASIL: <NAMED_ENTITY> <PHONE_NUMBER> ) evite MULTA de 133,99 e o CANCELAMENTO de sua Conta : Acesse <URL>ncodobrasil.hel p e atualize seus Dados."
+imc-068,golpe,banking,1,Itaú: <NAMED_ENTITY> a atividade suspeita sua conta corrente foi temporariamente bloqueada. Para desbloquear compareça a uma agencia ou acesse
+imc-069,golpe,banking,1,"BB INFORMA:Seu acesso ao Internet Banking, mobile e terminal de auto atendimento foi bloqueado para fazer o desbloqueio acesse: portalacesso <URL>"
+imc-070,golpe,banking,1,"BB <NAMED_ENTITY>: Evite o <NAMED_ENTITY>, atualize agora mesmo. Acesse: <URL>"
+imc-071,golpe,banking,1,Seguranca Santander: Para evitar a cobranca da taxa de emissao de uma nova tabela de chaves bastar <NAMED_ENTITY>
+imc-072,golpe,banking,1,Santander Informa. <NAMED_ENTITY>. Evite bloqueio de suas senhas. Por favor refaca a adesao. Acesse: <URL>
+imc-073,golpe,banking,1,Cartao Bloqueado Regularize-se <URL>
+imc-074,golpe,banking,1,Banco BPI - ALERTA DE SEGURANCA - Seu Nr de desejo / Nome foi desactivado. seu telemovel ao registrado agora seu telemovel em <URL>
+imc-075,golpe,banking,1,"""Montepio"" - Net24: Seu utilizador, PIN e cartoes de credito/ debito foram desactivados. Efetue sua activacao <NAMED_ENTITY>"
+imc-076,golpe,banking,1,Comunicado BB Visite o Site
+imc-077,golpe,banking,1,BB-INFORMA: Regularize seu cadastro acessando: <URL>ine/SMS
+imc-078,golpe,banking,1,"Inter <NAMED_ENTITY>: <NAMED_ENTITY>, sua conta foi acessada <NAMED_ENTITY>. Para desabilitar acesse <URL>"
+imc-079,golpe,banking,1,Caixa Economica Federal: Sua Assinatura Eletronica expirou. EVITE O BLOQUEIO da sua Conta e siga os passos descritos a seguir:
+imc-080,golpe,banking,1,"BB INFORMA: <LOCATION> atualizacoes pendentes na sua conta, Acesse <URL> ,atualize seu..."
+imc-081,golpe,banking,1,<DATE_TIME> BB: Seu acesso a sua conta pelo app <NAMED_ENTITY> seu APARELHO: <URL>
+imc-083,golpe,banking,1,"GERENTE ITAU: <NAMED_ENTITY>, evite o bloqueio de sua Conta. Acesse agora e Valide com seu Aplicativo:<URL>:2019/itau"
+imc-084,golpe,banking,1,Utilizador e Pin de Acesso desativados por questoes de seguranca. <NAMED_ENTITY> em <URL>
+imc-085,golpe,banking,1,"BB <NAMED_ENTITY>: Prezado(a) Cliente, <US_BANK_NUMBER> Evite o Bloqueio de suas senhas de acesso. Atualize seus dados em: <URL> - BB, feito pra vc!"
+imc-086,golpe,banking,1,"Montepio <IP_ADDRESS> COMUNICADO - Seu Utilizador e PIN foram desativados. Ative agora em <URL> com <NAMED_ENTITY>, <NAMED_ENTITY>"
+imc-087,golpe,banking,1,Banco do Brasil : Cliente +<US_DRIVER_LICENSE> Renove a ADESAO ao servico via celular evite o cancelamento Banco do Brasil agradece.
+imc-088,golpe,banking,1,"CAIXA Informa:URGENTE! <NAMED_ENTITY> suas senhas <NAMED_ENTITY>, atualize para o desbloqueio acesse : <URL>"
+imc-089,golpe,banking,1,"BB informa: <NAMED_ENTITY> debito automatico em sua conta Solicitate claro Valor 470,89 caso desconheca clique <URL>? para cancelar"
+imc-091,golpe,banking,1,ITAUCARD: Prezado(a) cliente seus 65.365 pontos estao disponíveis resgate agora mesmo evite filas acesse : <URL>
+imc-092,golpe,banking,2,"BB informa: <LOCATION> cliente, por motivos de segurAnGa sua conta sera bloqueada. Para regularizar acesse:bb <URL> (<US_DRIVER_LICENSE>)"
+imc-093,golpe,banking,1,"""Montepio""-alerta: <LOCATION> desativado evite multa <URL> ative agora"
+imc-094,golpe,banking,1,"BB INFORMA: Atualize seu cadastro para poder receber seus 88.276 pontos acumulados em seu cartao de crédito , acesse :"
+imc-095,golpe,banking,1,"""BPI-Net Aviso"": Utilizador suspenso ative agora <URL> evite multa 79 euros c"
+imc-096,golpe,banking,1,proprietario 55 da Conta-Nubank voce recebeu uma um aviso do seu gerente <LOCATION> visualize <URL>
+imc-097,golpe,banking,1,"""NovoBanco-Cliente"": Utilizador suspenso por seguranca ative em <URL> evite multa 69 euros A"
+imc-098,golpe,banking,1,ITAUCARD: Prezado(a) cliente seus 65.365 pontos estao disponíveis resgate agora mesmo evite filas acesse :
+imc-099,golpe,banking,1,AS MILHAS do seu CARTAO DE CREDITO expiraram em <DATE_TIME> atualize seu cadastro para resgatar-las ACESSE ITAUCARD : <URL>
+imc-100,golpe,banking,1,"""BPI-NET Comunicado"": Utilizador suspenso ative agora <URL> evite multa 56,32 X"
+imc-101,golpe,banking,1,"""BPI-Net Aviso"": Utilizador suspenso ative agora <URL> evite multa 83 euros V"
+imc-102,golpe,banking,1,<NAMED_ENTITY> utilizador e PIN foram desactivados. Efectue sua activacao <NAMED_ENTITY> <URL>
+imc-104,golpe,banking,1,ITAU: Parabens!!! <NAMED_ENTITY>.
+imc-105,golpe,banking,1,"SANTANDER WAY: <NAMED_ENTITY> incomum, seu cartao sera bloqueado. Evite bloqueio, valide seus dados com seguranca no app WAY <URL>"
+imc-106,golpe,banking,1,"""NovoBanco-Cliente"": Utilizador suspenso por seguranca <URL> evite multa 72 euros S"
+imc-107,golpe,banking,1,Millennium-BCP Aviso Acesso suspenso por segurança ative em <URL> evite multa 73 euros T
+imc-108,golpe,banking,1,"BANCO DO BRASIL:Prezado(a) Cliente, consta que a validacao de seu app ainda nao foi concluida, Para evitar bloqueio siga as instrucoes a seguir:"
+imc-109,golpe,banking,1,"""NovoBanco-alerta"": Utilizador desativado <URL> ative evite multa 72 euros q"
+imc-110,legitima,banking,1,"Estimado(a) cliente, Alertamos para não clicar em links recebidos por mensagens SMS ou e-mail supostamente enviados pelo BNA. Trata-se de mensagens fraudulentas que visam roubar credenciais ou outras informações pessoais por meio de phishing. O BAI e o BNA nunca solicitam este tipo de informação por SMS ou e-mail."
+imc-112,golpe,banking,1,"""BPI-NET Alerta"": Utilizador suspenso por seguranca ative agora <URL> evite multa 64,69 euros m"
+imc-113,golpe,banking,1,"BRADESCO: Evite o bloqueio de sua conta, realize seu cadastro. Acesse: <URL>"
+imc-115,golpe,banking,1,Novo Banco: Evite o Bloqueio da conta. <NAMED_ENTITY> Acesse:
+imc-116,golpe,banking,1,SANTANDER_INFORMA: Regularize_seu_acesso: <URL>
+imc-117,golpe,banking,1,"SUPORTE BB: Seu BB PROTECAO Nao Foi Ativado,Siga Orientacao no awDG evite o Cancelamento de seus acessos"
+imc-118,golpe,banking,1,"I T A U: <LOCATION> cliente, voce tem 1.098 milhas de Ano Novo que vencem hoje <DATE_TIME>. Resgate agora e evite perder os seus benefícios:"
+imc-119,golpe,banking,1,"CAIXA ECONOMICA: <NAMED_ENTITY>, por motivos de segurança sua conta está Bloqueada. Evite o bloqueio e Acesse: 0.i/s/CAIXAAPPPIX"
+imc-120,golpe,banking,1,<NAMED_ENTITY> um pagamento configurado em sua conta para MR A <NAMED_ENTITY>. <NAMED_ENTITY>: <URL>
+imc-121,golpe,banking,1,AVISO_ITAU:Consta_irregularidade_na_conta_evite_o_bloqueio_do_cartao_regularize_em:<URL>
+imc-122,golpe,banking,1,"BANCO DO BRASIL informa: Modulo de seguranca encontra-se expirado, garanta seguranca em <NAMED_ENTITY> e evite o bloqueio de sua conta em:"
+imc-123,golpe,banking,1,"Pagamento no valor R$ 4850,29 foi agendado com sucesso em <NAMED_ENTITY>, para confirmar ou cancelar acesse: <URL> <NAMED_ENTITY>."
+imc-124,golpe,banking,1,"INFORMA_BB: Versao <US_DRIVER_LICENSE>.1.1 Disponivel, nao deixe seu A P P bloquear, Siga_no <URL>"
+imc-125,golpe,banking,1,"BANCO DO BRASIL: Na data de hoje novo telefone LG-<US_DRIVER_LICENSE>+ tentou abrir sua conta, <NAMED_ENTITY>, fique seguro em <URL>"
+imc-126,golpe,banking,1,"+BANSESE_ INFORME: Usuario tenho um comunicado importante para voce sua conta esta com erro para realizar qualquer operacao, <NAMED_ENTITY> ate dia <DATE_TIME> para arrumar sua conta"
+imc-128,golpe,banking,1,"""CaixaGeral-"" Informa: Seu dispositivo nao foi registado, por favor efectue sua activacao <URL> evite o cancelamento"
+imc-129,golpe,banking,1,CaixaInforma: Ficou assim seu agendamento: TED valor 1.500 reais para <NAMED_ENTITY> data <DATE_TIME>. Para cancelar debito digite:
+imc-130,golpe,banking,1,CAIXA: Agendamento TED/DOC para <NAMED_ENTITY> valor R$990 reais feito para debitar amanha via App. Para cancelar clique em
+imc-131,golpe,banking,1,"""<NAMED_ENTITY>: Utilizador suspenso ativo agora <URL> <NAMED_ENTITY> 57,69 U"
+imc-132,golpe,banking,1,Novo Smart: Evite o Bloqueio da conta. <NAMED_ENTITY> Acesse:
+imc-133,golpe,banking,1,"CAIXA AVISO:1 O seu CPF esta carente de vallidacao, voce tem ate 22/10 para covalidar. Toque em <URL>endimentoxclient e aguarde o nosso contato."
+imc-134,golpe,banking,1,"(APP_CAIXA_. ): PIX de 457,80 solicitado em <NAMED_ENTITY>, <NAMED_ENTITY>, fique <NRP>"
+imc-135,golpe,banking,1,"CAIXA INFORMA: Pix no valor de R$3.491,79 Agendado com sucesso, para cancelar acesse: <URL> <NAMED_ENTITY>."
+imc-137,golpe,banking,1,CAIXA - Apelido com ativacao pendente. Acesse o canal: <IP_ADDRESS> efetue o procedimento de seguranca e evite bloqueio do seu dispositivo.
+imc-138,golpe,banking,1,<US_DRIVER_LICENSE> MONTEPIO - Alerta: COMPRA SUSPEITA. Por razões de segurança seu PIN e cartões foram bloqueados. Aceda <URL> para reativar.
+imc-139,golpe,banking,1,Wizink: esta mensagem para informar que ha um problema ao ativar o cartao de crédito
+imc-140,golpe,banking,1,"CGD: ocorreu um acesso suspeito a sua conta. Para evitar que esta seja bloqueada, verifique a sua identidade, aceda: <URL>"
+imc-141,golpe,banking,1,Santander: Sua conta foi suspensa temporariamente até que voce concorde com suas informacoes e sera reativada: <URL>
+imc-142,golpe,banking,1,"""Millennium-bcp-Cliente"": <NAMED_ENTITY> suspenso por seguranca ative em <URL> evite multa 74,58"
+imc-143,golpe,banking,1,NB Smarter - Alerta: COMPRA SUSPEITA. Por razões de segurança seu PIN foi bloqueado. <NAMED_ENTITY> <URL> para reativar.
+imc-144,golpe,banking,1,"S.A: Um novo dispositivo foi pareado com seu aplicativo movel. <NAMED_ENTITY>, acesse: <URL>"
+imc-145,golpe,banking,1,"Santander: prezado cliente, ocorreu um acesso suspeito a sua conta. Para evitar que esta seja bloqueada, verifique a sua identidade: <URL>"
+imc-147,golpe,banking,1,<NAMED_ENTITY>: Acesso Inactivo - Adesao Obrigatoria do SMSCODE. Acesse: <URL>
+imc-148,golpe,banking,1,"Banco BIC - Voce tem 1 nova transacao para assinar: Valor: 305€, Data: <DATE_TIME> Acesse: <LOCATION>"
+imc-149,golpe,banking,1,<NAMED_ENTITY> utilizador e PIN foram desactivados. Efectue sua activacao <NAMED_ENTITY>
+imc-150,golpe,banking,1,"<LOCATION>: <LOCATION> cliente Banco do Brasil, existem atualizacoes pendentes em <NAMED_ENTITY>. Para regularizar acesse: <URL> em ate 24h."
+imc-151,golpe,banking,1,"<NRP>:PREZADO(A) 1 _ IDENTIFICAMOS UMA TENTATIVA de compra, valor R$3.275,80(LOJAS_AMERICAN AS).Se nao foi voce,cancele'em:"
+imc-152,golpe,banking,1,BANCO DO BRASIL S/A: seu aplicativo esta inativo vamos juntos melhorar ele #atualize por aqui: <URL>
+imc-153,golpe,banking,1,"C A I X A: Seu agendamento para amanha ficou assim: Transferencia via TEV valor de R$ 1.177,48! Para cancelar: <LOCATION>"
+imc-154,golpe,banking,1,"CAIXA_CONFIRMA: Agendamento_PIX R$ 892,18 concluido com sucesso, <NAMED_ENTITY>, para cancelar nos avisa agora em: <URL>"
+imc-155,golpe,banking,1,"CAIXA ECONOMICA: <LOCATION> <NAMED_ENTITY> em sua conta Atualize: <URL> nao deixe para depois, <NAMED_ENTITY>."
+imc-156,golpe,banking,1,"Caixa: O Servico De Mensagem em Sua Conta Precisa Ser Confirmado, <URL> <NAMED_ENTITY> Seja Sera Descontado Taxa de R$ -19,99 Mensal."
+imc-157,golpe,delivery,1,Ola. A sua encomenda nao pode ser enviada desde o centro de distribuicao devido ao endereco nao confirmado. Verifique em: <URL> .
+imc-158,golpe,delivery,1,Seu pacote esta esperando um pagamento extra clique no link abaixo para pagar outro 4.50€ para a taxa de entrega:
+imc-159,golpe,delivery,1,A sua encomenda foi enviada (telefone 11). Confirme o endereço de entrega aqui: <URL>
+imc-160,golpe,delivery,1,A sua pacote (6A13881840689) ficou retida <LOCATION> devido a taxas de envio em falta. Confirme com telefone <DATE_TIME>
+imc-161,golpe,delivery,1,"Ola, remarcamos sua entrega devido a um problema recente. Resolva o problema o mais rapido possivel para evitar mais atrasos: <URL>"
+imc-162,golpe,delivery,1,<NAMED_ENTITY>. Ha uma taxa alterada para sua entrega. Resolva agora.
+imc-163,golpe,delivery,1,Ola. Temos a sua entrega à espera de envio. <NAMED_ENTITY>
+imc-164,golpe,delivery,1,"A entrega de hoje foi reprogramada devido a um problema. <NAMED_ENTITY> hoje <NAMED_ENTITY>, caso contrário, <NAMED_ENTITY> ao remetente: <NAMED_ENTITY>"
+imc-165,golpe,delivery,1,Ola. Temos a sua entrega à espera de envio. <NAMED_ENTITY> <URL>
+imc-166,golpe,delivery,1,"<LOCATION> favor, verifique os <NAMED_ENTITY> problema com o seu item."
+imc-167,golpe,delivery,1,A sua pacote (6A13881840689) ficou retida <LOCATION> devido a taxas de envio em falta. Confirme com telefone <US_BANK_NUMBER> <URL>
+imc-168,golpe,delivery,1,O seu artigo RD9933755116PT chegou ao nosso centro de expedicao. Pague os direitos de importacao em falta para agendar a entrega
+imc-169,golpe,delivery,1,Ocorreu um problema com o seu pacote. <NAMED_ENTITY> for o seu numero corrija o <NAMED_ENTITY> http://
+imc-170,golpe,delivery,1,"<LOCATION> favor, verifique os <NAMED_ENTITY> problema com o seu item. <URL>"
+imc-171,golpe,delivery,1,"Amazon: <NAMED_ENTITY> suspensa devido a actividade suspeita, para reactivar por favor faca o login via <URL>"
+imc-172,golpe,delivery,1,"<NAMED_ENTITY> tentou entregar seu pacote, mas nao havia nenhum em casa. Toque neste link [link] para reagendar."
+imc-173,golpe,delivery,1,"Post: A entrega da sua encomenda recente foi atrasada devido a encargos adicionais, por favor verifique abaixo: <URL>"
+imc-174,golpe,delivery,1,O seu item foi comprado com entregas. Obter o dinheiro: <URL>
+imc-177,legitima,government,1,"Estamos todos juntos Ajude as criançAs mais vulneraveis do mundo a partir de casa. Doe 0,5% IRS a UNICEF sem custos NIF <US_PASSPORT>"
+imc-180,golpe,others,1,"INFORMA: Seus dados estao desatualizados, podendo assim bloquear sua conta por seguranca. Por favor atualize agora em celular"
+imc-181,golpe,others,2,"INFORMA: Seus dados estao desatualizados, podendo assim bloquear sua conta por seguranca. Por favor atualize agora em www_mobi_ Atualize agora celular"
+imc-182,legitima,others,1,INFO RELEVANTE: A MEDICARE RESPEITA A PRIVACIDADE DOS SEUS DADOS. <NAMED_ENTITY> do <NAMED_ENTITY>: <URL> A MEDICARE respeita a sua privacidade e pede o seu feedback para um tema do seu interesse relativo ao tratamento dos seus dados pessoais: <URL>
+imc-183,golpe,others,1,<PHONE_NUMBER> via <NAMED_ENTITY>: <US_DRIVER_LICENSE>:Uber voce acaba de ganhar 300 reais e saldo para resgatar acesse
+imc-184,golpe,others,1,Netflix <NAMED_ENTITY>: Atualize seu cadastro e evite bloqueio. Acesse: <URL>
+imc-185,golpe,others,1,"Netflix - Sua conta foi desactivada. Para realizar seu pagamento agora, <NAMED_ENTITY> . Atualize seus dados de pagamento (Cartao de Credito)"
+imc-186,golpe,others,1,O Natal esta a chegar e o seu 9146****34 foi escolhido para ganhar ate 5000Eur! Como se diz SIM em <NAMED_ENTITY>? A-Yes ou B-Oui. Envie gratis A ou B p/ <DATE_TIME>
+imc-187,golpe,others,1,Netflix - Sua conta foi desactivada. Atualize suas informacoes de pagamento. Aceda em <URL> para realizar o pagamento (Cartao de Credito)
+imc-188,golpe,others,1,Você tem uma oferta de trabalho. <NAMED_ENTITY>?
+imc-190,golpe,others,1,"0758 ~Netflix~ CONTA temporariamente suspensa, Regularize-a no Portal: <URL>"
+imc-191,golpe,others,1,"<LOCATION> cliente, <NAMED_ENTITY> em contato mas sem sucesso. <NAMED_ENTITY> lugar no nosso sorteio de aniversario feito em 21/11 Seu premio:"
+imc-192,golpe,others,1,<NAMED_ENTITY> a tentar contacta-lo. Voce conquistou o 5 <NAMED_ENTITY>. O seu premio:
+imc-193,golpe,others,1,Parabéns 1. <US_BANK_NUMBER> - 2. <US_DRIVER_LICENSE> - Estes sao os <NRP> vencedores desta semana - Peca o seu prêmio aqui: <URL>
+imc-194,golpe,others,4,"Estimado cliente, <LOCATION> reveja os seus dados pessoais. Verifique a sua identidade com os dados facultados."
+imc-195,golpe,others,1,"NETFLIX - Conta Desactivada <IP_ADDRESS> <NAMED_ENTITY> efectudado. Efectue seu pagamento agora, aceda em <URL> com <NAMED_ENTITY>"
+imc-196,golpe,others,1,"Ola, Sua assinatura foi cancelada, reative sua assinatura aqui:"
+imc-197,golpe,others,3,Seus_Pontos_Vencem_Hoje_Troque_Agora_por_Milhas_ou_Produtos_no_Site:
+imc-198,golpe,others,1,Suporte iDApple:Prezado(a) cliente seu dispositivo iPhone 12 White foi localizado acesse <URL> para obter maiores informacoes
+imc-199,golpe,others,1,"Seu reembolso 185,31 EURO foi processado"
+imc-200,golpe,others,1,Parabens! Os resultados do <LOCATION> sairam hoje! Voce é um dos nossos 15 compradores sortudos:
+imc-201,golpe,others,1,Sua C O N T A foi B L O Q U E A D A! para D E S B L O Q U I O I M E D I A T O a c e s s e: <URL>
+imc-202,golpe,others,1,Código para <URL>: 5455. <NAMED_ENTITY> 5 minutos. O seu artigo foi adquirido: <URL> Confirmar a notificação push: <URL> Confirmar a notificação push: <LOCATION>
+imc-203,golpe,others,1,"Olá, <NAMED_ENTITY> do Havaianas Mall e atualmente estou recrutando uma equipe de meio período. Salário mensal: 1000-5000 contato whatsapp <PHONE_NUMBER> Clique no link abaixo para consultar o gerente: <URL> <NRP> amigável: responda o número 1 duas vezes, clique no link para adicionar um administrador ou copie-o para o navegador para abri-lo!"
+imc-206,golpe,others,1,"[Mercado Livre] Olá, <NAMED_ENTITY> contratação do <NAMED_ENTITY>. Mercado Livre convida <NAMED_ENTITY> trabalhar meio período na casa. Você podia ganhar facilmente 150-800 reais com telefone todos dias, e seu <NAMED_ENTITY> acertado no mesmo dia. Por favor adicione meu Whatsapp para se cadastrar: <URL> A cota é limitada, <LOCATION> hoje. (Observação: a inscrição deve ser maior de 22 anos, <NAMED_ENTITY> podem participar)"
+imc-208,golpe,others,1,"Olá, <NAMED_ENTITY> geral do projeto Ame e atualmente estou recrutando uma equipe de meio período. <NAMED_ENTITY> trabalhar meio período no seu telefone. Um trabalho de meio período leva de 10 a 20 minutos! Os recém-chegados ganham imediatamente 50 reais. Salário diário: 500-1500 reais. Este trabalho exige que você tenha pelo menos 20 anos de idade. 【 Responder 1 Clique no link para nos adicionar 】"
+imc-209,golpe,others,1,"Seu aplicativo esta inativo, acesse: <URL> para voltar a utilizá-lo"
+imc-211,golpe,others,1,"Foi encaminhado um SMS de confirmação via SMS para o seu número do FINAL **note a sequência numérica recebida, e nos informe corretamente abaixo:**"
+imc-212,golpe,others,1,"[Mercado Livre] Olá, <NAMED_ENTITY> contratação do <NAMED_ENTITY>. Mercado Livre convida você para trabalhar meio período na casa. Você podia ganhar facilmente 150-800 reais com telefone todos os dias, e seu <NAMED_ENTITY> acertado no mesmo dia. Por favor adicione meu Whatsapp para se cadastrar: <URL> WhatsApp: <PHONE_NUMBER> A cota é limitada, <LOCATION> hoje. (Observação: a inscrição deve ser maior de 22 anos, <NAMED_ENTITY>)"
+imc-213,golpe,others,1,"Olá, <NAMED_ENTITY> do Sebrae e atualmente estou recrutando uma equipe de meio período. Salário mensal: 1000-5000 contato whatsapp <PHONE_NUMBER> Clique no link abaixo para consultar o gerente: <URL>"
+imc-214,golpe,others,1,"[Mercado Livre] Olá, <NAMED_ENTITY> contratação do <NAMED_ENTITY>. Mercado Livre convide voce para trabalhar meio período na casa. Você podia ganhar facilmente 150-800 reais com telefone todos dias, e seu <NAMED_ENTITY> acertado no mesmo dia. Por favor adicione meu Whatsapp para se cadastrar: <URL> WhatsApp: +<US_BANK_NUMBER> A cota é limitada, <LOCATION> hoje. (Observação: a inscrição deve ser maior de 22 anos, <NAMED_ENTITY> podem participar)"
+imc-215,golpe,spam,1,Felicitações a nossos 3 clientes de Media Markt que ganharon: 1 <NAMED_ENTITY> 2 <NAMED_ENTITY> 3 <NAMED_ENTITY> Confirme aqui:
+imc-216,golpe,spam,1,"<NAMED_ENTITY>, <NAMED_ENTITY> em <NAMED_ENTITY>. Voce ficou em 4 lugar no nosso sorteio de aniversario feito em <DATE_TIME>. <NAMED_ENTITY>: <URL>"
+imc-217,golpe,spam,1,"Prezado(a) Cliente, em <DATE_TIME> voce ficou em quarto lugar no sorteio de Worten. Pegue sua <NAMED_ENTITY> <URL>"
+imc-218,golpe,spam,1,"Prezado(a) Cliente, em 30 de julho de 2020 voce ficou em quarto lugar no sorteio de Worten. Pegue sua <NAMED_ENTITY> <URL>"
+imc-220,legitima,telecom,1,"<NAMED_ENTITY> tem <NAMED_ENTITY> valor <NAMED_ENTITY>,<LOCATION> agora com XXGB de internet e muito mais. Veja os detalhes do seu plano em"
+imc-221,legitima,telecom,1,<NAMED_ENTITY> valor final da sua conta permanece igual. Saiba mais:
+imc-222,legitima,telecom,1,"<NAMED_ENTITY> no carnaval de SP com 5,5GB de internet e 3 meses de redes sociais gratis! <NAMED_ENTITY>"
+imc-223,golpe,telecom,1,PARABÉNS! <LOCATION> cliente voce ganhou 35MIL REAIS no sorteio semanal multipremios da claro envie (SIM) ou ligue <PHONE_NUMBER> (COD.99966)
+imc-224,golpe,telecom,1,<NAMED_ENTITY> divergencias endereço informado. Pedido: <US_DRIVER_LICENSE>. Anexe o Comprovante de Residencia aqui: <URL>
+imc-225,golpe,others,1,"CLIENTELIVELO0140141 ALERTA DE 85.800 PTS VENCIDOS, ULTIMO DIA PARA RECEBER <URL>"
+imc-228,golpe,banking,1,"<NAMED_ENTITY> compra em analise no valor 3.799,00 lojas americanas <DATE_TIME> dúvidas ou cancelamento <PHONE_NUMBER>"
+imc-229,golpe,banking,1,"<LOCATION>: Prezado(a), cliente seus pontos Livelo estam vencendo, <NAMED_ENTITY> seus <PHONE_NUMBER> ou troque em:"
+imc-230,golpe,banking,1,"104-CAIXA: Compra aprovada com sucesso <NAMED_ENTITY> no valor R$4.939,00. Caso desconheca contate: <PHONE_NUMBER>"
+imc-231,golpe,banking,1,"BBLIVELO Prezado(a), seus 183.156 pontos LIVELOBB expiram HOJE. troque por viagens, produtos e eletrônicos acesse:"
+imc-232,golpe,banking,1,"EVITE BLOQUEIO DO SEU CAIXATEM, REGULARIZE SEUS DADOS NAS AGENCIAS OU <URL>"
+imc-235,golpe,banking,2,"BB-INFORMA: Compra no valor de R$ 2.579,00, realizada em Sportingbet no dia <DATE_TIME> as <DATE_TIME>, acesse"
+imc-236,golpe,delivery,1,"<LOCATION> cliente, Sua remessa n <US_BANK_NUMBER> chegou ao Brasil e exige o pagamento de taxas alfandegarias e impostos <NAMED_ENTITY> (p/ sair envie PARE)"
