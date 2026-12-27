@@ -43,16 +43,18 @@ export function distancia(a: string, b: string, max = 2): number {
 
 /** Procura marca dentro do endereço, inteira, disfarçada ou com uma letra trocada. */
 function marcaNoEndereco(host: string): { marca: Marca; forma: 'inteira' | 'disfarcada' } | null {
-  const partes = host.split(/[.-]/).filter((x) => x.length > 1)
-  const colado = host.replace(/[.-]/g, '')
+  const partes = host.split(/[.-]/).filter((x) => x.length > 1 && !/^amazon(?:ia|as|ic|ense)|^meutimao|^incloud/.test(x))
+  const colado = host.replace(/[.-]/g, '').replace(/amazon(?:ia|as|ic|ense)/g, '').replace(/incloud|apicloud|api-?cloud/g, '')
   const limpo = desfazerTruque(colado)
   let melhor: { marca: Marca; forma: 'inteira' | 'disfarcada'; n: number } | null = null
   for (const marca of MARCAS) {
+    // "bb.com.br.validar-acesso.net": o endereço verdadeiro aparece, mas só como enfeite na frente.
+    if (marca.dominios.some((d) => host.startsWith(`${d}.`) || host.includes(`.${d}.`) || host.startsWith(`${d}-`))) return { marca, forma: 'inteira' }
     for (const k of marca.chaves) {
       const curta = k.length <= 5
       const inteira = curta ? partes.some((p) => p === k || (k.length >= 4 && p.startsWith(k))) : colado.includes(k)
       const alvo = desfazerTruque(k)
-      const disfarcada = !inteira && (curta ? partes.some((p) => p !== k && desfazerTruque(p) === alvo && /[^a-z]|rn|vv/.test(p)) : limpo.includes(alvo) || partes.some((p) => p.length >= 6 && distancia(desfazerTruque(p), alvo, 1) <= 1))
+      const disfarcada = !inteira && (curta ? partes.some((p) => p !== k && ((desfazerTruque(p) === alvo && /[^a-z]|rn|vv/.test(p)) || (k.length >= 4 && p.length > k.length && p.replace(/(.)\1+/g, '$1') === k.replace(/(.)\1+/g, '$1')))) : limpo.includes(alvo) || partes.some((p) => p.length >= 5 && distancia(desfazerTruque(p), alvo, 1) <= 1))
       if ((inteira || disfarcada) && (!melhor || k.length > melhor.n)) melhor = { marca, forma: inteira ? 'inteira' : 'disfarcada', n: k.length }
     }
   }
@@ -74,10 +76,11 @@ export function avaliarEndereco(hostBruto: string, citadas: Marca[] = []): Avali
   const estranho = host.startsWith('xn--') || host.includes('.xn--') || /[^\x20-\x7e]/.test(host)
   if (estranho) host = [...host].map(dobrar).join('')
   const raiz = raizDoDominio(host)
+  if (!estranho && /^(?:chat|api|wa)\.whatsapp\.com$|^wa\.me$|^t\.me$/.test(host)) return { host, raiz, situacao: 'desconhecido', marca: null, motivo: bi('Leva a uma conversa ou grupo. Qualquer pessoa cria um, com qualquer nome e foto.', 'It leads to a chat or group. Anyone can create one, with any name and picture.') }
   const dona = estranho ? null : eOficial(raiz, host)
   if (dona) {
     const troca = citadas.length > 0 && dona.setor !== 'governo' && dona.setor !== 'rede' && !citadas.some((c) => c.id === dona.id || c.setor === 'governo')
-    if (dona.id !== 'whatsapp') return { host, raiz, situacao: 'oficial', marca: dona, motivo: troca ? bi(`O endereço é mesmo de ${dona.nome}, mas a mensagem fala em outra marca.`, `The address really belongs to ${dona.nome}, but the message mentions another brand.`) : bi(`O endereço ${raiz} é mesmo de ${dona.nome}.`, `The address ${raiz} really belongs to ${dona.nome}.`) }
+    return { host, raiz, situacao: 'oficial', marca: dona, motivo: troca ? bi(`O endereço é mesmo de ${dona.nome}, mas a mensagem fala em outra marca.`, `The address really belongs to ${dona.nome}, but the message mentions another brand.`) : bi(`O endereço ${raiz} é mesmo de ${dona.nome}.`, `The address ${raiz} really belongs to ${dona.nome}.`) }
   }
   if (RESTRITOS.some((r) => host.endsWith('.' + r))) return { host, raiz, situacao: 'restrito', marca: null, motivo: bi(`Endereço terminado em .${RESTRITOS.find((r) => host.endsWith('.' + r))} só é entregue a quem comprova quem é.`, `Addresses ending in .${RESTRITOS.find((r) => host.endsWith('.' + r))} are only issued to verified institutions.`) }
   if (ENCURTADORES.has(raiz) || ENCURTADORES.has(host)) return { host, raiz, situacao: 'encurtador', marca: null, motivo: bi('Link encurtado: não dá para ver aonde ele leva antes de abrir.', 'Shortened link: you cannot see where it goes before opening it.') }

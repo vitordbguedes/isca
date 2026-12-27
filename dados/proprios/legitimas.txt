@@ -143,3 +143,15 @@ servico2|whatsapp|O veterinário confirmou a vacina do Thor para quarta às 15h
 servico2|email|Seu ingresso está no app. Apresente o código na entrada, a partir das 19h
 servico2|whatsapp|Oi, é da ótica. O conserto ficou pronto e não teve custo
 servico2|sms|Biblioteca: o livro que você pediu chegou. Fica reservado por 5 dias
+noticia|whatsapp|Juiz bloqueia bens de ex-prefeito em ação sobre obras paradas, diz jornal <URL>
+noticia|whatsapp|Olha essa matéria: polícia prende quadrilha que clonava cartões na capital <URL>
+noticia|whatsapp|Tribunal suspende aumento da passagem de ônibus. Vale a partir de segunda <URL>
+noticia|whatsapp|Governo libera novo lote da restituição na terça. A consulta é no site da Receita, sem link
+noticia|whatsapp|Saiu no jornal que o banco vai fechar aquela agência do centro <URL>
+noticia|whatsapp|Hospital da cidade abre 40 vagas para enfermagem, edital no diário oficial
+noticia|whatsapp|Economia: inflação de novembro ficou em 0,3%, abaixo do esperado <URL>
+noticia|whatsapp|Chuva derruba árvores e deixa bairros sem luz por 6 horas por dia, dizem moradores
+noticia|whatsapp|Promotor pede novo julgamento no caso do acidente da ponte <URL>
+noticia|whatsapp|Entenda em 5 pontos o que muda no imposto de renda <URL>
+noticia|whatsapp|Mais de 200 pessoas foram à feira do livro no sábado, melhor público do ano
+noticia|whatsapp|Vídeo: como fazer pão de queijo na frigideira em 10 minutos <URL>

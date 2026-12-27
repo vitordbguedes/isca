@@ -1,0 +1,691 @@
+{
+ "gerado": "2026-12-27",
+ "versao": "1",
+ "limiares": {
+  "confira": 0.5142,
+  "golpe": 0.8744
+ },
+ "corpus": {
+  "mensagens": 771,
+  "familias": 227,
+  "sinais": 34,
+  "combinacoes": 6,
+  "palavras": 1560,
+  "sms": 201,
+  "recentes": 120,
+  "escritos": 84,
+  "dia": 155,
+  "marcas": 202,
+  "fontes_marcas": 9
+ },
+ "validacao": {
+  "sms": {
+   "confira": {
+    "n": 201,
+    "familias": 162,
+    "sim": 174,
+    "taxa": 0.866,
+    "de": 0.81,
+    "ate": 0.915
+   },
+   "golpe": {
+    "n": 201,
+    "familias": 162,
+    "sim": 131,
+    "taxa": 0.652,
+    "de": 0.571,
+    "ate": 0.728
+   }
+  },
+  "recentes": {
+   "confira": {
+    "n": 120,
+    "familias": 10,
+    "sim": 118,
+    "taxa": 0.983,
+    "de": 0.95,
+    "ate": 1
+   },
+   "golpe": {
+    "n": 120,
+    "familias": 10,
+    "sim": 100,
+    "taxa": 0.833,
+    "de": 0.758,
+    "ate": 0.908
+   }
+  },
+  "escritos": {
+   "confira": {
+    "n": 84,
+    "familias": 15,
+    "sim": 77,
+    "taxa": 0.917,
+    "de": 0.846,
+    "ate": 0.976
+   },
+   "golpe": {
+    "n": 84,
+    "familias": 15,
+    "sim": 51,
+    "taxa": 0.607,
+    "de": 0.467,
+    "ate": 0.73
+   }
+  },
+  "dia": {
+   "confira": {
+    "n": 155,
+    "familias": 22,
+    "sim": 11,
+    "taxa": 0.071,
+    "de": 0.015,
+    "ate": 0.133
+   },
+   "golpe": {
+    "n": 155,
+    "familias": 22,
+    "sim": 2,
+    "taxa": 0.013,
+    "de": 0,
+    "ate": 0.031
+   }
+  },
+  "marcas": {
+   "confira": {
+    "n": 202,
+    "familias": 9,
+    "sim": 31,
+    "taxa": 0.153,
+    "de": 0.063,
+    "ate": 0.292
+   },
+   "golpe": {
+    "n": 202,
+    "familias": 9,
+    "sim": 6,
+    "taxa": 0.03,
+    "de": 0,
+    "ate": 0.077
+   }
+  }
+ },
+ "comparacao": [
+  {
+   "versao": "juntos",
+   "sms": 0.856,
+   "recentes": 0.983,
+   "marcas": 0.144,
+   "auc": 0.967
+  },
+  {
+   "versao": "so_regras",
+   "sms": 0.776,
+   "recentes": 0.842,
+   "marcas": 0.203,
+   "auc": 0.923
+  },
+  {
+   "versao": "so_texto",
+   "sms": 0.393,
+   "recentes": 0.825,
+   "marcas": 0.005,
+   "auc": 0.904
+  }
+ ],
+ "marcas": {
+  "antes": {
+   "confira": {
+    "n": 202,
+    "familias": 9,
+    "sim": 31,
+    "taxa": 0.153,
+    "de": 0.061,
+    "ate": 0.285
+   },
+   "golpe": {
+    "n": 202,
+    "familias": 9,
+    "sim": 6,
+    "taxa": 0.03,
+    "de": 0.004,
+    "ate": 0.073
+   }
+  },
+  "depois": {
+   "confira": {
+    "n": 202,
+    "familias": 9,
+    "sim": 4,
+    "taxa": 0.02,
+    "de": 0.003,
+    "ate": 0.049
+   },
+   "golpe": {
+    "n": 202,
+    "familias": 9,
+    "sim": 0,
+    "taxa": 0,
+    "de": 0,
+    "ate": 0
+   }
+  },
+  "com_prova": {
+   "confira": {
+    "n": 202,
+    "familias": 9,
+    "sim": 2,
+    "taxa": 0.01,
+    "de": 0,
+    "ate": 0.024
+   }
+  },
+  "por_assunto": [
+   {
+    "categoria": "alerta",
+    "n": 2,
+    "antes": 1,
+    "depois": 0
+   },
+   {
+    "categoria": "cobranca",
+    "n": 64,
+    "antes": 17,
+    "depois": 3
+   },
+   {
+    "categoria": "credito",
+    "n": 4,
+    "antes": 1,
+    "depois": 1
+   },
+   {
+    "categoria": "fidelidade",
+    "n": 4,
+    "antes": 1,
+    "depois": 0
+   },
+   {
+    "categoria": "promocao",
+    "n": 38,
+    "antes": 9,
+    "depois": 0
+   },
+   {
+    "categoria": "boas-vindas",
+    "n": 10,
+    "antes": 1,
+    "depois": 0
+   },
+   {
+    "categoria": "conteudo",
+    "n": 11,
+    "antes": 1,
+    "depois": 0
+   },
+   {
+    "categoria": "autenticacao",
+    "n": 5,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "pedido",
+    "n": 13,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "evento",
+    "n": 8,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "viagem",
+    "n": 5,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "pesquisa",
+    "n": 4,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "atendimento",
+    "n": 8,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "confirmacao",
+    "n": 7,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "cadastro",
+    "n": 3,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "extrato",
+    "n": 1,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "manutencao",
+    "n": 1,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "carrinho",
+    "n": 4,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "lembrete",
+    "n": 9,
+    "antes": 0,
+    "depois": 0
+   },
+   {
+    "categoria": "relacionamento",
+    "n": 1,
+    "antes": 0,
+    "depois": 0
+   }
+  ]
+ },
+ "curvas": {
+  "golpes": [
+   1,
+   2,
+   2,
+   6,
+   6,
+   2,
+   2,
+   4,
+   1,
+   1,
+   2,
+   2,
+   5,
+   2,
+   9,
+   3,
+   14,
+   11,
+   25,
+   101
+  ],
+  "marcas": [
+   91,
+   31,
+   15,
+   14,
+   3,
+   4,
+   5,
+   1,
+   2,
+   5,
+   2,
+   4,
+   4,
+   4,
+   5,
+   3,
+   3,
+   1,
+   3,
+   2
+  ],
+  "revisadas": [
+   155,
+   15,
+   7,
+   7,
+   3,
+   4,
+   3,
+   1,
+   2,
+   1,
+   0,
+   2,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "auc_antes": 0.945,
+  "auc_depois": 0.986
+ },
+ "pesos": [
+  [
+   "dinheiro-facil",
+   3.0527
+  ],
+  [
+   "instalar",
+   2.4576
+  ],
+  [
+   "numero-novo",
+   2.4214
+  ],
+  [
+   "dar-codigo",
+   2.2959
+  ],
+  [
+   "pendencia",
+   2.2847
+  ],
+  [
+   "dar-dados",
+   2.0562
+  ],
+  [
+   "devolver",
+   1.9166
+  ],
+  [
+   "segredo",
+   1.7444
+  ],
+  [
+   "generico",
+   1.387
+  ],
+  [
+   "ameaca",
+   1.2686
+  ],
+  [
+   "autoridade",
+   0.9611
+  ],
+  [
+   "emprestar",
+   0.9246
+  ],
+  [
+   "alarme",
+   0.9135
+  ],
+  [
+   "ganho",
+   0.7857
+  ],
+  [
+   "multidao",
+   0.6042
+  ],
+  [
+   "prazo",
+   0.5882
+  ],
+  [
+   "pagar",
+   0.5314
+  ],
+  [
+   "disfarce",
+   0.329
+  ],
+  [
+   "mudar-canal",
+   0.2738
+  ],
+  [
+   "afeto",
+   0.2521
+  ],
+  [
+   "escassez",
+   0
+  ],
+  [
+   "comocao",
+   0
+  ],
+  [
+   "abrir-link",
+   0
+  ],
+  [
+   "ligar",
+   0
+  ],
+  [
+   "responder",
+   0
+  ],
+  [
+   "imita-marca",
+   0
+  ],
+  [
+   "outra-marca",
+   0
+  ],
+  [
+   "link-escondido",
+   0
+  ],
+  [
+   "link-oficial",
+   -0.1378
+  ],
+  [
+   "sem-cobrar",
+   -0.9029
+  ],
+  [
+   "canal-seu",
+   -1.5236
+  ],
+  [
+   "protege-codigo",
+   -1.708
+  ],
+  [
+   "nada-pede",
+   -2.1288
+  ],
+  [
+   "detalhe",
+   -2.757
+  ]
+ ],
+ "combinacoes": [
+  [
+   "familia+dinheiro",
+   1.6402
+  ],
+  [
+   "ganho+acao",
+   0.7718
+  ],
+  [
+   "ameaca+acao",
+   0.5512
+  ],
+  [
+   "alarme+ligar",
+   0.485
+  ],
+  [
+   "autoridade+acao",
+   0
+  ],
+  [
+   "pressa+pagar",
+   0
+  ]
+ ],
+ "base": -0.9047,
+ "peso_texto": 1.9395,
+ "telegram": {
+  "golpes": {
+   "confira": {
+    "n": 80,
+    "familias": 80,
+    "sim": 16,
+    "taxa": 0.2,
+    "de": 0.113,
+    "ate": 0.288
+   },
+   "golpe": {
+    "n": 80,
+    "familias": 80,
+    "sim": 4,
+    "taxa": 0.05,
+    "de": 0.013,
+    "ate": 0.1
+   }
+  },
+  "legitimas": {
+   "confira": {
+    "n": 410,
+    "familias": 410,
+    "sim": 36,
+    "taxa": 0.088,
+    "de": 0.059,
+    "ate": 0.117
+   },
+   "golpe": {
+    "n": 410,
+    "familias": 410,
+    "sim": 9,
+    "taxa": 0.022,
+    "de": 0.01,
+    "ate": 0.037
+   }
+  },
+  "auc": 0.483
+ },
+ "whatsapp": [
+  {
+   "ano": "2018",
+   "confira": {
+    "n": 2433,
+    "familias": 2433,
+    "sim": 59,
+    "taxa": 0.024,
+    "de": 0.018,
+    "ate": 0.031
+   },
+   "golpe": {
+    "n": 2433,
+    "familias": 2433,
+    "sim": 10,
+    "taxa": 0.004,
+    "de": 0.002,
+    "ate": 0.007
+   }
+  },
+  {
+   "ano": "2020",
+   "confira": {
+    "n": 1974,
+    "familias": 1974,
+    "sim": 136,
+    "taxa": 0.069,
+    "de": 0.058,
+    "ate": 0.08
+   },
+   "golpe": {
+    "n": 1974,
+    "familias": 1974,
+    "sim": 19,
+    "taxa": 0.01,
+    "de": 0.006,
+    "ate": 0.014
+   }
+  }
+ ],
+ "enderecos": {
+  "marcas": 80,
+  "dominios": 122,
+  "falsos": [
+   {
+    "tecnica": "nome da marca com outra palavra",
+    "n": 73,
+    "pegos": 73,
+    "escaparam": []
+   },
+   {
+    "tecnica": "marca antes de outro dono",
+    "n": 73,
+    "pegos": 73,
+    "escaparam": []
+   },
+   {
+    "tecnica": "outra terminação",
+    "n": 73,
+    "pegos": 73,
+    "escaparam": []
+   },
+   {
+    "tecnica": "letra por número",
+    "n": 70,
+    "pegos": 70,
+    "escaparam": []
+   },
+   {
+    "tecnica": "letra dobrada",
+    "n": 73,
+    "pegos": 72,
+    "escaparam": [
+     "olxx.com.br"
+    ]
+   },
+   {
+    "tecnica": "letra faltando",
+    "n": 73,
+    "pegos": 59,
+    "escaparam": [
+     "itu.com.br",
+     "digo.com.br",
+     "logi.com.br",
+     "ifod.com.br"
+    ]
+   },
+   {
+    "tecnica": "letra de outro alfabeto",
+    "n": 72,
+    "pegos": 72,
+    "escaparam": []
+   },
+   {
+    "tecnica": "página gratuita com a marca",
+    "n": 73,
+    "pegos": 73,
+    "escaparam": []
+   }
+  ],
+  "populares": {
+   "n": 9075,
+   "acusados": 58
+  }
+ },
+ "tempo_ms": {
+  "p50": 0.18,
+  "p95": 0.31,
+  "n": 3084
+ }
+}
