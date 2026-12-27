@@ -37,7 +37,7 @@ const doLink = (situacoes: LinkLido['situacao'][]): Regra['achar'] => ({ links }
 
 const r = (id: string, eixo: Eixo, sentido: Sinal['sentido'], nome: Bi, porque: Bi, achar: Regra['achar']): Regra => ({ id, eixo, sentido, nome, porque, achar })
 
-const DINHEIRO = '(?:pix|boleto|taxas?|r\\$ ?[\\d.,x]+|deposito|transferencia|fianca|frete|impostos?|multa|valor|tributos?|custas|parcela)'
+const DINHEIRO = '(?:pix|boleto|taxas?|direitos|dinheiro|mensalidade|r\\$ ?[\\d.,x]+|deposito|transferencia|fianca|frete|impostos?|multa|valor|tributos?|custas|parcela)'
 
 export const REGRAS: Regra[] = [
   // Pressão: como a mensagem empurra
@@ -57,6 +57,10 @@ export const REGRAS: Regra[] = [
     /\bnovo (?:dispositivo|aparelho|acesso|telefone|login)\b/g, /\bacesso (?:suspeito|nao autorizado|indevido|incomum)\b/g, /\batividade (?:suspeita|incomum|nao usual|estranha)\b/g, /\btentativa de (?:acesso|compra|login|fraude|golpe)\b/g,
     /\bnao reconhec\w+/g, /\bse nao foi voce\b/g, /\bcaso (?:desconheca|nao reconheca)\b/g, /\bfoi acessada\b/g, /\bclonad\w+/g,
   ])),
+  r('pendencia', 'pressao', 'contra', bi('Problema para você resolver', 'A problem for you to fix'), bi('Um problema inventado dá motivo para o próximo clique.', 'A made-up problem gives you a reason for the next click.'), porRegex([
+    /\b(?:problemas?|pendencias?|pendentes?|irregularidades?|divergencias?|falha)\b/g, /\bnao (?:foi|foram) (?:entregue|concluid|confirmad|debitad|registrad|executad|ativad|identificad|liberad|validad)\w*/g, /\bnao (?:conseguimos|pode ser|foi possivel)\b[^.!?\n]{0,24}/g, /\bten(?:tamos|tou) entregar\b/g, /\bsem sucesso\b/g,
+    /\b(?:em falta|desatualizad\w+|limitada por|esta limitada|e limitada|com erro|incomplet\w+|preso em|atrasada devido|reprogramad\w+|remarcamos)\b/g, /\bainda nao foi\b/g, /\bdevido a[os]?\b[^.!?\n]{0,30}/g,
+  ])),
   r('autoridade', 'pressao', 'contra', bi('Autoridade', 'Authority'), bi('Quem fala em nome de banco, polícia ou justiça ganha obediência fácil.', 'Speaking for a bank, the police or a court earns easy obedience.'), porRegex([
     /\b(?:policia|delegad[oa]|delegacia|juiz|juiza|tribunal|promotor\w*|ministerio publico|oficial de justica|forum)\b/g, /\badvogad[oa]s?\b/g, /\b(?:receita federal|banco central|bacen)\b/g,
     /\b(?:setor|departamento|central|equipe|nucleo) (?:de seguranca|antifraudes?|anti-fraude|juridic\w+|de fraudes?|de cobranca|de prevencao)\b/g, /\b(?:gerente|supervisor\w*) (?:da sua conta|do banco|itau|bradesco|caixa|geral|de contas?)\b/g, /\bseguranca (?:santander|itau|bradesco|caixa|bb)\b/g, /\bpor (?:motivos?|medidas?|razoes) de seguranca\b/g,
@@ -66,15 +70,18 @@ export const REGRAS: Regra[] = [
     /\breembolso\b/g, /\brestituic\w+/g, /\bvalores? a receber\b/g, /\bresgat\w+/g, /\bganh(?:e|ar|ando)\b/g, /\bpre-? ?aprovad\w+/g, /\b(?:foi|esta|estao|ja) (?:liberad|disponive)\w+/g, /\b[\d.,]+ ?(?:mil )?(?:pontos|pts|milhas)\b/g, /\b(?:pontos|milhas)\b/g, /\bindenizac\w+/g, /\bprecatorio\w*/g,
   ])),
   r('dinheiro-facil', 'pressao', 'contra', bi('Dinheiro fácil', 'Easy money'), bi('Ganho alto por pouco esforço é a promessa mais antiga do golpe.', 'High pay for little effort is the oldest promise in fraud.'), porRegex([
-    /\blucros? (?:garantid|diari|de)\w*/g, /\brend(?:a|imento)s? (?:extra|garantid|diari|passiv)\w*/g, /\bsem risco\b/g, /\br\$ ?[\d.,]+ ?(?:reais )?(?:por|ao|a cada|todo) dia\b/g, /\b[\d.,]+ ?(?:brl|reais)? (?:por|ao) dia\b/g, /\bpor dia\b/g, /\bmeio periodo\b/g, /\btrabalh\w+ (?:em|de|na|pelo) (?:casa|celular)\b/g,
+    /\blucros? (?:garantid|diari|de)\w*/g, /\brend(?:a|imento)s? (?:extra|garantid|diari|passiv)\w*/g, /\bsem risco\b/g, /\br\$ ?[\d.,]+ ?(?:reais )?(?:por|ao|a cada|todo) dia\b/g, /\b[\d.,]+ ?(?:brl|reais)? (?:por|ao) dia\b/g, /\bpor dia\b/g, /\bmeio periodo\b/g, /\btrabalh\w+ (?:em|de|na|pelo) (?:casa|celular)\b[^\n]{0,70}(?:r\$|ganh|renda|receb)/g, /\boferta de trabalho\b|\bvaga de\b[^.!?\n]{0,30}\bpor dia\b/g, /\bmultiplic\w+ por\b|\bem dobro\b/g, /\bja saquei\b|\bpara sacar\b/g,
     /\bsal(?:ario|arios) (?:diario|mensal|de)\b/g, /\bdobr(?:e|ar|amos)\b/g, /\brobo de invest\w+/g, /\bsinais vip\b|\bgrupo vip\b/g, /\brecrutando\b/g, /\b\d+ ?% (?:ao|por) (?:dia|mes|semana)\b/g,
   ])),
   r('escassez', 'pressao', 'contra', bi('Escassez', 'Scarcity'), bi('O que parece acabar parece valer mais.', 'What seems to run out seems worth more.'), porRegex([
     /\bvagas? limitad\w+/g, /\b(?:ultimas|poucas) (?:unidades|vagas)\b/g, /\btempo limitado\b/g, /\b(?:cota|quantidade|estoque)s? (?:e |esta )?limitad\w+/g, /\bexclusiv[oa]s?\b/g, /\bnao perca\b/g, /\b(?:apenas|somente|so) (?:os|as|\d+|hoje|para)\b/g, /\brelampago\b/g, /\bantes que (?:acabe|esgote)\w*/g, /\bpiscou\b/g, /\bimperdive\w+/g,
   ])),
   r('afeto', 'pressao', 'contra', bi('Laço de família', 'Family bond'), bi('Fingir ser parente faz a ajuda vir antes da dúvida.', 'Posing as a relative makes help come before doubt.'), porRegex([
-    /(?:^|\b(?:oi|ola|bom dia|boa tarde|boa noite),? )(?:minha )?(?:mae|mamae|pai|papai|vo|vovo|vovó|tia|tio|filh[oa]|mana|mano|amor)\b/g, /\b(?:troquei|mudei|estou|to|esse e|este e|anota|salva)[^.!?\n]{0,25}(?:numero|celular|telefone|contato) (?:novo|provisorio)\b/g, /\b(?:troquei|mudei) (?:de|o) (?:numero|celular|telefone|chip)\b/g, /\bnumero (?:novo|provisorio)\b|\bnovo numero\b/g,
-    /\bmeu (?:celular|telefone|aparelho)[^.!?\n]{0,15}(?:quebrou|caiu|estragou|molhou|pifou|queimou)\b/g, /\bassistencia tecnica\b/g,
+    /(?:^|\b(?:oi|ola|bom dia|boa tarde|boa noite),? )(?:minha |meu )?(?:mae|mamae|pai|papai|vo|vovo|tia|tio|filh[oa]|mana|mano|amor|amiga|amigo)\b/g, /\bsou (?:eu|seu|sua)\b(?=[^.!?\n]{0,12}(?:\.|,|net|filh|sobrinh|mae|pai|prim))/g,
+  ])),
+  r('numero-novo', 'pressao', 'contra', bi('Contato que mudou', 'Contact that changed'), bi('Número novo apaga o histórico que provaria quem é.', 'A new number erases the history that would prove who it is.'), porRegex([
+    /\b(?:troquei|mudei) (?:de|o) (?:numero|celular|telefone|chip|contato)\b/g, /\b(?:numero|celular|telefone|contato|chip) (?:novo|provisorio|temporario)\b/g, /\bnovo (?:numero|contato)\b/g, /\b(?:apaga|apagar|esquece) o (?:antigo|outro)\b/g, /\bo outro chip\b/g,
+    /\bmeu (?:celular|telefone|aparelho)[^.!?\n]{0,18}(?:quebrou|caiu|estragou|molhou|pifou|queimou)\b/g, /\bassistencia tecnica\b|\blevar pra assistencia\b/g, /\bsem o meu (?:aparelho|celular|telefone)\b/g, /\ba chave mudou\b|\bnova chave\b|\bnesta (?:nova )?chave\b|\bnessa (?:nova )?chave\b|\bnesse outro numero\b/g,
   ])),
   r('comocao', 'pressao', 'contra', bi('Aflição', 'Distress'), bi('Sofrimento pede resposta na hora e cala a conferência.', 'Suffering demands an instant reply and silences checking.'), porRegex([
     /\bdesesperad\w+/g, /\b(?:hospital|uti|cirurgia|internad\w+)\b/g, /\bacidente\b/g, /\bchorando\b/g, /\bemergencia\b/g, /\bpelo amor de deus\b/g, /\bme ajud[ae]\b/g, /\bdinheiro do (?:aluguel|remedio)\b/g, /\bsequestr\w+/g,
@@ -89,22 +96,22 @@ export const REGRAS: Regra[] = [
   // Pedido: o que ela quer que você faça
   r('abrir-link', 'pedido', 'contra', bi('Abrir um link', 'Open a link'), bi('O link leva a uma página que quem mandou controla.', 'The link leads to a page the sender controls.'), (c) => {
     const original = c.links.filter((l) => l.situacao !== 'oficial' && l.situacao !== 'restrito').map(({ inicio, fim }) => ({ inicio, fim }))
-    const t = porRegex([/\b(?:clique|clica|clicar|toque|toca|acesse|aceda|acessando|acessar|entre|abra|visite|cadastre-se)\b[^.!?\n]{0,25}?\b(?:aqui|abaixo|link|site|portal|pagina)\b/g, /\b(?:acesse|aceda|acessando|clique|clique em|visualize|resgate em|troque em)\s*(?::|em:?|o)?\s*$/g, /\blink (?:abaixo|a seguir|oficial)\b/g, /\bno link\b/g], { semNegacao: true })(c)
+    const t = porRegex([/\b(?:clique|clica|clicar|toque|toca|acesse|aceda|acessando|acessar|entre|abra|visite|cadastre-se)\b[^.!?\n]{0,25}?\b(?:aqui|abaixo|link|site|portal|pagina)\b/g, /\b(?:acesse|aceda|acessando|clique|clique em|visualize|resgate em|troque em)\s*(?::|em:?|o)?\s*$/g, /\blink (?:abaixo|a seguir|oficial)\b/g, /\b(?:no|pelo|neste|nesse|via) link\b/g, /\b(?:siga|seguindo|seguir) (?:as |os )?(?:instruc\w+|orientac\w+|passos)\b/g, /\b(?:aqui|instrucoes|abaixo|cancelar|premio|site|em|acesse)\s*:\s*(?:<[^>]*>)?\s*$/g, /\bclique (?:no|em)\b[^.!?\n]{0,20}\bbotao\b/g], { semNegacao: true })(c)
     return original.length || t ? { original, plano: t?.plano ?? [] } : null
   }),
   r('pagar', 'pedido', 'contra', bi('Pagar ou transferir', 'Pay or transfer'), bi('Dinheiro que sai por Pix sai na hora. Voltar depende de o banco achar saldo.', 'Money sent by Pix leaves at once. Getting it back depends on the bank finding a balance.'), porRegex([
     new RegExp(`\\b(?:pague|pagar|pagando|efetue|efetuar|efetua|deposite|depositar|transfira|transferir|quite|quitar|liquide|recolha)\\b${PERTO}{0,45}?${DINHEIRO}`, 'g'), /\bpague (?:aqui|agora|online|com seguranca|via|no|pelo|ate|na|por|imediatamente|hoje)\b/g, /\b(?:faz|faca|fazer|manda|mande|mandar|envia|envie|enviar)\b[^.!?\n]{0,18}?\bpix\b/g, /\bchave pix\b/g, /\bcopia e cola\b/g, /\bpix copia\b/g,
-    /\btaxas? (?:de|para|adicional|alfandegaria|extra)\b/g, /\b(?:realizar|efetuar|efetue|regularize|fazer) (?:o|seu|sua)? ?(?:pagamento|valor|montante|debito)\b/g, /\blink de pagamento\b/g, /\bcodigo de barras\b/g, /\bpagamento extra\b/g, /\bmultibanco\b/g, /\btoque para pagar\b/g, /\bdeposite\b/g,
+    /\btaxas? (?:de|para|adicional|alfandegaria|extra)\b/g, /\b(?:realizar|efetuar|efetue|regularize|fazer) (?:o|seu|sua)? ?(?:pagamento|valor|montante|debito)\b/g, /\blink de pagamento\b/g, /\bcodigo de barras\b/g, /\bpagamento extra\b/g, /\bmultibanco\b/g, /\btoque para pagar\b/g, /\bdeposite\b/g, /\b(?:transfere|deposita|paga|passa|manda)\b[^.!?\n]{0,24}?(?:r\$ ?)?\b\d[\d.,]{2,}\b/g, /\b(?:um|o|gere o|so no|apenas por|somente por|somente no|apenas no) pix\b(?! (?:de r\$ ?[\d.,]+ (?:de|foi|caiu))| recebido)/g, /\bprecis\w+ (?:d[oe] |de um )?(?:deposito|pix|pagamento)\b/g, /\bvalores em atraso\b/g, /\bpaga (?:esse|este|essa|esta|isso|no|pelo|aqui)\b/g,
   ], { semNegacao: true })),
   r('emprestar', 'pedido', 'contra', bi('Emprestar dinheiro', 'Lend money'), bi('Pedido de dinheiro por mensagem merece uma ligação antes.', 'A request for money by message deserves a phone call first.'), porRegex([
-    /\bme (?:empresta|emprestar|emprestaria)\b/g, /\b(?:consegue|pode|poderia|tem como|da para|da pra)[^.!?\n]{0,25}(?:pagar|transferir|emprestar|fazer (?:um|esse) pix|mandar (?:um|esse) pix)\b/g, /\bte (?:pago|devolvo|mando de volta)\b/g, /\bpreciso (?:pagar|fazer um pagamento|de dinheiro|transferir)\b/g,
+    /\bme (?:empresta|emprestar|emprestaria)\b(?! (?:aquel|o |a |os |as |seu|sua|um |uma ))/g, /\b(?:consegue|pode|poderia|tem como|da para|da pra)[^.!?\n]{0,25}(?:pagar|transferir|emprestar|fazer (?:um|esse) pix|mandar (?:um|esse) pix)\b/g, /\bte (?:pago|devolvo|mando de volta)\b/g, /\bpreciso (?:pagar|fazer um pagamento|de dinheiro|transferir)\b/g,
   ])),
   r('dar-codigo', 'pedido', 'contra', bi('Passar código ou senha', 'Hand over a code or password'), bi('O código é a chave da sua conta. Quem é de verdade não pede.', 'The code is the key to your account. The real company never asks for it.'), porRegex([
     /\b(?:informe|informa|informar|informando|envie|envia|enviar|mande|manda|mandar|me passa|me passe|passe|passar|me diz|me diga|diga|compartilhe|compartilhar|repasse|encaminhe|fale|confirme|confirma|confirmar|preciso)\b[^.!?\n]{0,45}?\b(?:codigo|token|senhas?|pin|smscode|cvv)\b/g, /\bcodigo (?:que (?:chegou|voce recebeu|vai chegar|recebeu)|recebido)\b/g, /\bsequencia numerica\b/g, /\b(?:sua|a) senha (?:do|da|de)\b/g,
   ], { semNegacao: true })),
   r('dar-dados', 'pedido', 'contra', bi('Entregar dados', 'Give personal data'), bi('Com CPF, cartão ou selfie dá para abrir conta e pegar empréstimo no seu nome.', 'With your ID, card or selfie someone can open accounts and take loans in your name.'), porRegex([
     /\b(?:confirme|confirmar|confirma|atualize|atualizar|atualiza|valide|validar|valida|informe|informar|envie|enviar|preencha|verifique|reveja|regularize|digite|anexe|corrija|facultad\w+)\b[^.!?\n]{0,40}?\b(?:dados|cadastro|cadastrais|cadastral|cpf|rg|cartao|conta|identidade|endereco|documentos?|comprovante|informac\w+|selfie|biometria|acesso|aplicativo|app|token|senhas?|codigo postal)\b/g,
-    /\brecadastr\w+/g, /\batualizac\w+ (?:cadastral|digital|pendentes?|obrigatoria|de (?:conta|cadastro|dados))\b/g, /\b(?:efetue|efectue|realize|refaca) (?:a |sua |o |seu )?(?:activacao|ativacao|cadastro|adesao|login)\b/g, /\badesao obrigatoria\b/g, /\bfoto do (?:cartao|documento|rg)\b/g, /\b(?:ative|desbloque\w+|reativ\w+|reactivar|sincronize|validar)\b(?=[^.!?\n]{0,30}(?:em|agora|:|acesse|aqui))/g,
+    /\brecadastr\w+/g, /\batualizac\w+ (?:cadastral|digital|pendentes?|obrigatoria|de (?:conta|cadastro|dados))\b/g, /\b(?:efetue|efectue|realize|refaca) (?:a |sua |o |seu )?(?:activacao|ativacao|cadastro|adesao|login)\b/g, /\badesao obrigatoria\b/g, /\bfoto do (?:cartao|documento|rg)\b/g, /\b(?:recolher|passa|passar|entregue|entregar) o cartao\b/g, /\breveja (?:os |suas |seus )[^.!?\n]{0,20}\b(?:detalhes|dados)\b/g, /\bconfirme aqui\b/g, /\bseu usuario e senha\b/g, /\b(?:me passa|me passe|me manda|me envia|precis\w+|informe|envie)\b[^.!?\n]{0,24}\b(?:dados|agencia|conta|cpf|rg|documentos?)\b/g, /\b(?:ative|desbloque\w+|reativ\w+|reactivar|sincronize|validar)\b(?=[^.!?\n]{0,30}(?:em|agora|:|acesse|aqui))/g,
   ], { semNegacao: true })),
   r('instalar', 'pedido', 'contra', bi('Instalar programa ou abrir a tela', 'Install software or share the screen'), bi('Com acesso remoto, outra pessoa usa o seu banco como se fosse você.', 'With remote access, someone else uses your bank as if they were you.'), porRegex([
     /\b(?:instal|baix)\w+[^.!?\n]{0,30}?\b(?:app|aplicativo|programa|modulo|apk|protecao|suporte)\b/g, /\b(?:any ?desk|team ?viewer|rust ?desk|quick ?support)\b/g, /\bacesso remoto\b/g, /\bcompartilh\w+ (?:a |sua |sua )?tela\b/g, /\bmodulo de (?:seguranca|protecao)\b/g, /\.apk\b/g,
@@ -113,10 +120,10 @@ export const REGRAS: Regra[] = [
     /\b(?:ligue|liga|ligar|contate|contacte|me liga)\b[^.!?\n]{0,40}?(?:0800[\d .-]*|\d{4}[ .-]?\d{4}|<phone number>|<us [a-z ]+>|[[(]?telefone[\])]?|numero|agora|urgente|ja\b|gratis)/g, /\b0800[ .-]?\d[\d .-]{4,}/g, /\b(?:duvidas ou cancelamento|para (?:mais|obter mais) informacoes|entre em contato|central)\b[^.!?\n]{0,25}(?:<phone number>|0800|\d{4}[ .-]\d{4}|[[(]telefone[\])])/g,
   ], { semNegacao: true })),
   r('mudar-canal', 'pedido', 'contra', bi('Ir para outro canal', 'Move to another channel'), bi('Fora do canal da empresa não há registro nem quem barre o golpe.', 'Outside the company channel there is no record and no one to stop the scam.'), porRegex([
-    /\b(?:me )?(?:chama|chame|adiciona|adicione|salva|anota)[^.!?\n]{0,25}(?:whats\w*|zap|telegram|numero|contato)\b/g, /\bcontato (?:pelo |no |comigo )?(?:whats\w*|ws|telegram)\b/g, /\bentre em c ?ontato comigo\b/g, /\bwa\.me\b|\bt\.me\b/g, /\b(?:entre|entra|participe)[^.!?\n]{0,20}(?:grupo|canal)\b/g, /\bou whats\b/g, /\bmantenha o contac?to aqui\b/g, /\bcontato whatsapp\b/g,
+    /\b(?:me )?(?:chama|chame|adiciona|adicione|salva|anota)[^.!?\n]{0,25}(?:whats\w*|zap|telegram|numero|contato)\b/g, /\bcontato (?:pelo |no |comigo )?(?:whats\w*|ws|telegram)\b/g, /\bentre em c ?ontato comigo\b/g, /\bwa\.me\b|\bt\.me\b/g, /\b(?:entre|entra|participe)[^.!?\n]{0,20}(?:grupo|canal)\b/g, /\bou whats\b/g, /\bme cham[ae] (?:no privado|aqui|la)\b/g, /\b(?:chama|chame|fala|fale) (?:com )?(?:a |o )?(?:minha|meu|nossa|nosso)? ?(?:mentor\w*|consultor\w*|gerente|especialista)\b/g, /\bpelo telegram\b|\bno telegram\b/g, /\bsalva? (?:ai|esse|este|aqui)\b/g, /\bmantenha o contac?to aqui\b/g, /\bcontato whatsapp\b/g,
   ])),
   r('devolver', 'pedido', 'contra', bi('Devolver um Pix', 'Return a Pix'), bi('Devolução certa é pelo botão do app do banco, nunca por uma chave nova.', 'The right way to return money is the button in your bank app, never a new key.'), porRegex([
-    /\bdevolv\w+/g, /\bpix (?:errado|por engano|enganado|sem querer)\b/g, /\bcaiu (?:em|na|pra|para) (?:voce|sua conta|vc)\b/g, /\bchave errada\b/g,
+    /\b(?:me |pode |favor,? )?devolv(?:e|er|a|am)\b(?!r)/g, /\bpix (?:errado|por engano|enganado|sem querer)\b/g, /\bcaiu (?:em|na|pra|para) (?:voce|sua conta|vc)\b/g, /\bchave errada\b|\bsem querer\b/g,
   ])),
   r('responder', 'pedido', 'contra', bi('Responder ou digitar uma opção', 'Reply or press an option'), bi('Responder confirma que o número é seu e está ativo.', 'Replying confirms the number is yours and active.'), porRegex([
     /\b(?:responda|responder|digite|envie)\b[^.!?\n]{0,30}?(?:"?\bsim\b"?|\bnao\b|\(sim\)|\b\d\b|\b[a-z]\b(?= ou|\b))/g, /\bcomo se diz\b/g,
@@ -153,4 +160,7 @@ export const REGRAS: Regra[] = [
 ]
 
 /** Pedidos que, atendidos, custam dinheiro ou conta. Os outros só abrem caminho. */
+/** Só entra quando nenhuma regra de pedido disparou. */
+export const NADA_PEDE: Sinal = { id: 'nada-pede', eixo: 'prova', sentido: 'favor', nome: bi('Não pede nada', 'Asks for nothing'), porque: bi('Só informa. Sem pedido, sobra pouco para explorar.', 'It only informs. With no request there is little to exploit.') }
+
 export const PEDIDO_FORTE = ['abrir-link', 'pagar', 'dar-codigo', 'dar-dados', 'instalar', 'ligar', 'devolver', 'emprestar', 'mudar-canal']

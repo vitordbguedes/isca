@@ -2,12 +2,12 @@
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { COMBINACOES, termos } from '../motor/modelo.ts'
-import { REGRAS } from '../motor/sinais.ts'
+import { NADA_PEDE, REGRAS } from '../motor/sinais.ts'
 import { sinaisDe } from '../motor/ler.ts'
 import { carregar, PRIVADO } from './corpus.ts'
 
 const saida = {
-  regras: REGRAS.map((r) => ({ id: r.id, eixo: r.eixo, sentido: r.sentido })),
+  regras: [...REGRAS, NADA_PEDE].map((r) => ({ id: r.id, eixo: r.eixo, sentido: r.sentido })),
   combinacoes: COMBINACOES.map((c) => c.id),
   mensagens: carregar().map((m) => {
     const s = sinaisDe(m.texto)

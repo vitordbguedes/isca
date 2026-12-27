@@ -1,7 +1,7 @@
 import { lerLinks, marcasCitadas } from './dominios.ts'
 import { GOLPES, reconhecer, type Golpe } from './golpes.ts'
 import { COMBINACOES, lerTexto, PESOS, sigmoide, type Pesos } from './modelo.ts'
-import { REGRAS, PEDIDO_FORTE } from './sinais.ts'
+import { NADA_PEDE, PEDIDO_FORTE, REGRAS } from './sinais.ts'
 import { aplanar, pareceportugues, unir, voltar, type Plano } from './texto.ts'
 import type { Achado, Bi, Contexto, Eixo, Leitura, Nivel } from './tipos.ts'
 
@@ -33,6 +33,7 @@ export function sinaisDe(texto: string): { plano: Plano; ids: string[]; combinac
     const trechos = unir([...(a.original ?? []), ...(a.plano ?? []).map(([i, f]) => voltar(plano, texto, i, f))])
     achados.push({ ...sinal, trechos })
   }
+  if (!achados.some((a) => a.eixo === 'pedido')) achados.push({ ...NADA_PEDE, trechos: [] })
   const ids = new Set(achados.map((x) => x.id))
   return { plano, ids: [...ids], combinacoes: COMBINACOES.filter((c) => c.tem(ids)).map((c) => c.id), achados, links, marcas: marcas.map((x) => x.nome) }
 }
@@ -61,7 +62,7 @@ export function ler(texto: string, contexto: Contexto = {}, pesos: Pesos = PESOS
   let nivel: Nivel = chance >= pesos.limiares.golpe ? 'golpe' : chance >= pesos.limiares.confira ? 'confira' : 'sem-sinal'
   if (trava) nivel = 'golpe'
   // Contexto bom não apaga pedido perigoso: na dúvida, a leitura sobe e nunca desce.
-  else if (nivel === 'sem-sinal' && (s.links.some((l) => l.situacao === 'outra-marca') || (ids.has('afeto') && (ids.has('emprestar') || ids.has('pagar'))) || ids.has('devolver'))) nivel = 'confira'
+  else if (nivel === 'sem-sinal' && (s.links.some((l) => l.situacao === 'outra-marca') || ids.has('numero-novo') || ids.has('devolver'))) nivel = 'confira'
 
   const forca = (eixo: Eixo): number => {
     const x = achados.filter((a) => a.eixo === eixo && a.sentido === 'contra').reduce((v, a) => v + Math.max(a.peso, 0.25), 0)

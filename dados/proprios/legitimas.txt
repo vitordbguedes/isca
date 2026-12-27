@@ -113,3 +113,33 @@ grupo|whatsapp|Quem ganhou o bolão ontem?
 grupo|whatsapp|Pessoal, link da chamada de vídeo é o mesmo da semana passada
 grupo|whatsapp|O sorteio do amigo secreto saiu. Cada um viu o seu no papelzinho, não conta pra ninguém
 grupo|whatsapp|Gente, cuidado: estão mandando mensagem falando que ganhei prêmio. Não cliquem, não fui eu
+pix|push|Pix recebido: R$ 80,00 de Helena S. O valor já está na sua conta
+pix|push|Seu Pix de R$ 230,00 foi agendado para 05/06, como você pediu
+pix|whatsapp|Pode fazer o Pix na chave que está no cartãozinho da loja, o total deu 74
+pix|whatsapp|Mandei o Pix da faxina agora, vê se chegou
+pix|whatsapp|Prefere Pix ou dinheiro? Na maquininha também dá
+pix|email|Comprovante: transferência de R$ 500,00 para a sua própria conta poupança
+pix|sms|O débito automático da fatura foi feito hoje: R$ 611,30
+familia|whatsapp|Mãe, consegui a vaga! Começo na segunda
+familia|whatsapp|Pai, o carro ligou de novo, era só a bateria
+familia|whatsapp|Amor, já saí do trabalho, chego em 40 minutos
+familia|whatsapp|Vó, tomou o remédio da pressão hoje?
+familia|whatsapp|Filho, seu tio perguntou de você. Liga pra ele no domingo
+familia|whatsapp|Mãe, esqueci minha carteira em casa, você pode deixar na portaria?
+familia|whatsapp|Mana, me empresta aquele vestido azul para sábado?
+familia|whatsapp|Tia, o bolo ficou maravilhoso, me passa a receita?
+familia|whatsapp|Pai, comprei um chip da outra operadora para testar, mas meu número continua o mesmo
+problema|sms|Não conseguimos concluir sua compra porque o cartão venceu. Seus itens continuam no carrinho do app
+problema|sms|Sua entrega vai atrasar um dia por causa da chuva. Nova previsão: 18/02
+problema|email|Encontramos um erro na sua cobrança e já corrigimos. O crédito de R$ 22,00 entra na próxima fatura
+problema|push|Seu exame precisa ser refeito. Fale com a recepção na próxima visita, sem custo
+problema|sms|O pagamento por boleto leva até 2 dias para ser confirmado. Avisamos quando cair
+problema|whatsapp|O encanador disse que o problema é no registro, volta amanhã com a peça
+problema|sms|Interrupção de internet na sua região. Equipes no local, previsão de retorno às 17h
+servico2|whatsapp|Sua mesa para 4 pessoas está reservada para sexta, 20h30. Até lá!
+servico2|whatsapp|A encomenda de salgados ficou em 160. Pode acertar na retirada
+servico2|sms|Seu técnico chega entre 9h e 11h. Ele usa crachá e não cobra nada na visita
+servico2|whatsapp|O veterinário confirmou a vacina do Thor para quarta às 15h
+servico2|email|Seu ingresso está no app. Apresente o código na entrada, a partir das 19h
+servico2|whatsapp|Oi, é da ótica. O conserto ficou pronto e não teve custo
+servico2|sms|Biblioteca: o livro que você pediu chegou. Fica reservado por 5 dias
