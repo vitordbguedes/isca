@@ -118,6 +118,12 @@ def main():
     W = pesos_de_origem(y, origem)
     ns = S.shape[1]
 
+    def linha(m):
+        return [1.0 if i in m["sinais"] else 0.0 for i in ids] + [1.0 if c in m["combinacoes"] else 0.0 for c in combos]
+
+    # versões revisadas dos modelos de marca, avaliadas por um modelo que nunca viu aquela fonte
+    REV = {v: (np.array([linha(m.get(v, m)) for m in M]), [m.get(v, m)["termos"] for m in M]) for v in ("so_trocas", "com_prova")}
+
     def ajusta(tr, com=("sinais", "texto"), semente=0):
         """Devolve uma função que dá a nota de novos exemplos, sem olhar para eles."""
         w = pesos_de_origem(y[tr], [origem[i] for i in tr])
@@ -131,15 +137,22 @@ def main():
         coef, b0 = logistica(X, y[tr], w, L2_SINAIS, lim + [(0, None)], livre=(ns,))
         if "texto" not in com:
             coef[-1] = 0
-        return texto, coef, b0, lambda idx: (S[idx] if "sinais" in com else np.zeros((len(idx), ns))) @ coef[:-1] + coef[-1] * texto.nota([T[i] for i in idx]) + b0
+        return texto, coef, b0, lambda idx, S=S, T=T: (S[idx] if "sinais" in com else np.zeros((len(idx), ns))) @ coef[:-1] + coef[-1] * texto.nota([T[i] for i in idx]) + b0
 
     resultado = {}
     for nome, com in (("juntos", ("sinais", "texto")), ("so_regras", ("sinais",)), ("so_texto", ("texto",))):
         P = np.zeros((3, len(M)))
+        R = {v: np.zeros((3, len(M))) for v in REV}
         for rep in range(3):
             for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=SEMENTE + rep).split(S, y, G):
-                P[rep, te] = ajusta(tr, com, rep)[3](te)
+                nota = ajusta(tr, com, rep)[3]
+                P[rep, te] = nota(te)
+                if nome == "juntos":
+                    for v, (Sv, Tv) in REV.items():
+                        R[v][rep, te] = nota(te, Sv, Tv)
         resultado[nome] = P.mean(0)
+        if nome == "juntos":
+            resultado |= {v: x.mean(0) for v, x in R.items()}
 
     texto, coef, b0, _ = ajusta(np.arange(len(M)))
     z = resultado["juntos"]
@@ -163,7 +176,12 @@ def main():
     print("limiares", pesos["limiares"])
     print({k: v for k, v in sorted(pesos["sinais"].items(), key=lambda kv: -kv[1])})
     print(pesos["combinacoes"], "peso do texto", pesos["texto"]["peso"], "base", pesos["intercepto"])
+    mm = [i for i in range(len(M)) if origem[i] == "modelo-de-marca"]
+    for v in ("juntos", "so_trocas", "com_prova"):
+        print("marcas", v, "golpe", int((resultado[v][mm] >= corte_golpe).sum()), "confira+", int((resultado[v][mm] >= min(corte_confira, corte_golpe - 0.5)).sum()), "de", len(mm))
     for k, v in resultado.items():
+        if k in REV:
+            continue
         for corte, nome in ((corte_golpe, "golpe"), (min(corte_confira, corte_golpe - 0.5), "confira")):
             linha = []
             for o, g in (("sms-real", 1), ("golpe-2026", 1), ("escrita", 1), ("escrita", 0), ("modelo-de-marca", 0)):
