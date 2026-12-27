@@ -1,0 +1,49 @@
+{
+  "name": "isca",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lê mensagens suspeitas em português: mostra como a mensagem empurra, o que ela pede e o que dá para conferir. Para quem recebe e para quem envia.",
+  "license": "MIT",
+  "author": "Vitor Guedes",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "isca": "cli/isca.ts"
+  },
+  "scripts": {
+    "dev": "vite site",
+    "build": "tsc -p tsconfig.json && vite build site",
+    "preview": "vite preview site",
+    "isca": "node cli/isca.ts",
+    "mcp": "node mcp/servidor.ts",
+    "lint": "eslint .",
+    "tipos": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "modelo:sinais": "node modelo/extrair.ts",
+    "modelo:treinar": "python3 modelo/treinar.py",
+    "modelo:medir": "node modelo/medir.ts",
+    "verificar": "npm run lint && npm run tipos && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  }
+}

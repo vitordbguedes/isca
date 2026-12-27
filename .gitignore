@@ -1,0 +1,11 @@
+node_modules/
+dist/
+site/dist/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+__pycache__/
+.venv/
+dados/privado/
+.env*
