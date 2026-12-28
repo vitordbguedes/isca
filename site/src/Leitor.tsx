@@ -51,9 +51,9 @@ export function Eixos({ leitura, foco, setFoco }: { leitura: LeituraCompleta; fo
   const { t, b } = useLingua()
   const de = (e: Eixo) => leitura.achados.filter((a) => a.eixo === e)
   const linhas: [Eixo, string, string][] = [
-    ['pressao', t('Como empurra', 'How it pushes'), t('Não achei pressão.', 'I found no pressure.')],
-    ['pedido', t('O que pede', 'What it asks for'), t('Não pede nada.', 'It asks for nothing.')],
-    ['prova', t('O que dá para conferir', 'What can be checked'), t('Nada na mensagem prova quem mandou.', 'Nothing in the message proves who sent it.')],
+    ['pressao', t('Como empurra', 'How it pushes', 'Cómo empuja'), t('Não achei pressão.', 'I found no pressure.', 'No encontré presión.')],
+    ['pedido', t('O que pede', 'What it asks for', 'Qué pide'), t('Não pede nada.', 'It asks for nothing.', 'No pide nada.')],
+    ['prova', t('O que dá para conferir', 'What can be checked', 'Qué se puede comprobar'), t('Nada na mensagem prova quem mandou.', 'Nothing in the message proves who sent it.', 'Nada en el mensaje prueba quién lo envió.')],
   ]
   return (
     <div className="eixos">
@@ -63,7 +63,7 @@ export function Eixos({ leitura, foco, setFoco }: { leitura: LeituraCompleta; fo
         return (
           <section key={e} className={`eixo eixo-${e}`} data-eixo={e}>
             <h3>{nome}</h3>
-            {links.map((x) => <p key={x.inicio} className={`endereco ${['oficial', 'restrito'].includes(x.situacao) ? 'bom' : ''}`}><b>{x.host ?? t('link', 'link')}</b> {b(x.motivo)}</p>)}
+            {links.map((x) => <p key={x.inicio} className={`endereco ${['oficial', 'restrito'].includes(x.situacao) ? 'bom' : ''}`}><b>{x.host ?? t('link', 'link', 'enlace')}</b> {b(x.motivo)}</p>)}
             {l.length ? <Itens achados={l} foco={foco} setFoco={setFoco} /> : links.length ? null : <p className="vazio">{vazio}</p>}
           </section>
         )
@@ -75,14 +75,14 @@ export function Eixos({ leitura, foco, setFoco }: { leitura: LeituraCompleta; fo
 export function Veredito({ leitura }: { leitura: LeituraCompleta }) {
   const { t, b } = useLingua()
   const frase = {
-    golpe: t('Parece golpe. Não faça o que ela pede.', 'This looks like a scam. Do not do what it asks.'),
-    confira: t('Não dá para confiar só pela mensagem. Confira por outro caminho.', 'The message alone is not enough to trust. Check another way.'),
-    'sem-sinal': t('Não achei sinal de golpe. Isso não é garantia.', 'I found no sign of a scam. That is not a guarantee.'),
+    golpe: t('Parece golpe. Não faça o que ela pede.', 'This looks like a scam. Do not do what it asks.', 'Parece un fraude. No haga lo que pide.'),
+    confira: t('Não dá para confiar só pela mensagem. Confira por outro caminho.', 'The message alone is not enough to trust. Check another way.', 'No se puede confiar solo por el mensaje. Compruebe por otro camino.'),
+    'sem-sinal': t('Não achei sinal de golpe. Isso não é garantia.', 'I found no sign of a scam. That is not a guarantee.', 'No encontré señal de fraude. Eso no es una garantía.'),
   }[leitura.nivel]
   return (
     <div className={`veredito v-${leitura.nivel}`} role="status" data-testid="veredito" data-nivel={leitura.nivel}>
       <p>{frase}</p>
-      {leitura.golpe && <p className="roteiro">{t('Segue o roteiro: ', 'It follows the script: ')}<b>{b(leitura.golpe.nome)}</b>. {b(leitura.golpe.como)}</p>}
+      {leitura.golpe && <p className="roteiro">{t('Segue o roteiro: ', 'It follows the script: ', 'Sigue el guion: ')}<b>{b(leitura.golpe.nome)}</b>. {b(leitura.golpe.como)}</p>}
       {leitura.trava && !leitura.golpe && <p className="roteiro">{b(leitura.trava)}</p>}
     </div>
   )
@@ -92,18 +92,18 @@ function Conta({ leitura }: { leitura: LeituraCompleta }) {
   const { t, b, num } = useLingua()
   const c = leitura.conta
   const linhas = [
-    { nome: t('Ponto de partida', 'Starting point'), v: c.base },
+    { nome: t('Ponto de partida', 'Starting point', 'Punto de partida'), v: c.base },
     ...leitura.achados.filter((a) => Math.abs(a.peso) >= 0.05).sort((x, y) => Math.abs(y.peso) - Math.abs(x.peso)).map((a) => ({ nome: b(a.nome), v: a.peso })),
-    ...leitura.combinacoes.filter((x) => x.peso >= 0.05).map((x) => ({ nome: `${t('Combinação: ', 'Combination: ')}${b(x.nome)}`, v: x.peso })),
-    { nome: t('Palavras do texto', 'Words in the text'), v: c.texto },
-    ...(c.contexto ? [{ nome: t('O que você contou', 'What you told me'), v: c.contexto }] : []),
+    ...leitura.combinacoes.filter((x) => x.peso >= 0.05).map((x) => ({ nome: `${t('Combinação: ', 'Combination: ', 'Combinación: ')}${b(x.nome)}`, v: x.peso })),
+    { nome: t('Palavras do texto', 'Words in the text', 'Palabras del texto'), v: c.texto },
+    ...(c.contexto ? [{ nome: t('O que você contou', 'What you told me', 'Lo que usted contó'), v: c.contexto }] : []),
   ]
   const max = Math.max(2.5, ...linhas.map((l) => Math.abs(l.v)))
   return (
     <details className="conta">
-      <summary>{t('Ver a conta', 'See the maths')}</summary>
+      <summary>{t('Ver a conta', 'See the maths', 'Ver la cuenta')}</summary>
       <table>
-        <caption>{t('Cada linha soma ou tira pontos. O peso foi aprendido com exemplos, não escolhido por mim.', 'Each row adds or removes points. Weights were learned from examples, not picked by me.')}</caption>
+        <caption>{t('Cada linha soma ou tira pontos. O peso foi aprendido com exemplos, não escolhido por mim.', 'Each row adds or removes points. Weights were learned from examples, not picked by me.', 'Cada línea suma o quita puntos. El peso se aprendió con ejemplos, no lo elegí yo.')}</caption>
         <tbody>
           {linhas.map((l, i) => (
             <tr key={i}>
@@ -113,9 +113,9 @@ function Conta({ leitura }: { leitura: LeituraCompleta }) {
             </tr>
           ))}
         </tbody>
-        <tfoot><tr><th scope="row">{t('Nota de 0 a 100', 'Score from 0 to 100')}</th><td /><td className="n">{num(leitura.chance * 100)}</td></tr></tfoot>
+        <tfoot><tr><th scope="row">{t('Nota de 0 a 100', 'Score from 0 to 100', 'Nota de 0 a 100')}</th><td /><td className="n">{num(leitura.chance * 100)}</td></tr></tfoot>
       </table>
-      {leitura.trava && <p>{t('Uma regra fixa passou na frente da conta: ', 'A fixed rule overrode the maths: ')}{b(leitura.trava)}</p>}
+      {leitura.trava && <p>{t('Uma regra fixa passou na frente da conta: ', 'A fixed rule overrode the maths: ', 'Una regla fija pasó por delante de la cuenta: ')}{b(leitura.trava)}</p>}
     </details>
   )
 }
@@ -126,27 +126,28 @@ function Agora({ leitura }: { leitura: LeituraCompleta }) {
   const pede = leitura.achados.filter((a) => a.eixo === 'pedido').map((a) => b(a.nome).toLowerCase())
   const recado = t(
     `Recebi uma mensagem e a Isca marcou: ${leitura.nivel === 'golpe' ? 'parece golpe' : 'melhor conferir'}.${pede.length ? ` Ela quer que eu faça isto: ${pede.join(', ')}.` : ''} O que você acha? A mensagem é: "${leitura.texto}"`,
-    `I got a message and Isca flagged it: ${leitura.nivel === 'golpe' ? 'looks like a scam' : 'better check'}.${pede.length ? ` It wants me to: ${pede.join(', ')}.` : ''} What do you think? The message is: "${leitura.texto}"`)
+    `I got a message and Isca flagged it: ${leitura.nivel === 'golpe' ? 'looks like a scam' : 'better check'}.${pede.length ? ` It wants me to: ${pede.join(', ')}.` : ''} What do you think? The message is: "${leitura.texto}"`,
+    `Recibí un mensaje e Isca lo marcó: ${leitura.nivel === 'golpe' ? 'parece un fraude' : 'mejor comprobar'}.${pede.length ? ` Quiere que yo haga esto: ${pede.join(', ')}.` : ''} ¿Qué le parece? El mensaje es: "${leitura.texto}"`)
   const mandar = () => { if (navigator.share) void navigator.share({ text: recado }).catch(() => undefined); else copiar(recado) }
   const falar = () => {
     speechSynthesis.cancel()
     const f = document.querySelector('[data-testid="veredito"]')?.textContent ?? ''
     const u = new SpeechSynthesisUtterance(`${f} ${leitura.golpe ? b(leitura.golpe.confira) : ''}`)
-    u.lang = l === 'pt' ? 'pt-BR' : 'en-US'
+    u.lang = l === 'pt' ? 'pt-BR' : l === 'es' ? 'es' : 'en-US'
     u.rate = 0.95
     speechSynthesis.speak(u)
   }
   const passos = leitura.nivel === 'sem-sinal'
-    ? [t('Se ela pedir dinheiro, código ou um clique mais adiante, volte aqui.', 'If it later asks for money, a code or a click, come back here.')]
-    : [leitura.golpe ? b(leitura.golpe.confira) : t('Fale com a empresa ou a pessoa por um caminho que você já tinha antes desta mensagem.', 'Contact the company or person through a path you already had before this message.'), t('Não responda, não abra o link e não ligue para o número que veio nela.', 'Do not reply, open the link or call the number that came with it.'), t('Antes de qualquer pagamento, mostre a mensagem para alguém.', 'Before any payment, show the message to someone.')]
+    ? [t('Se ela pedir dinheiro, código ou um clique mais adiante, volte aqui.', 'If it later asks for money, a code or a click, come back here.', 'Si más adelante pide dinero, un código o un clic, vuelva aquí.')]
+    : [leitura.golpe ? b(leitura.golpe.confira) : t('Fale com a empresa ou a pessoa por um caminho que você já tinha antes desta mensagem.', 'Contact the company or person through a path you already had before this message.', 'Hable con la empresa o la persona por un camino que usted ya tenía antes de este mensaje.'), t('Não responda, não abra o link e não ligue para o número que veio nela.', 'Do not reply, open the link or call the number that came with it.', 'No responda, no abra el enlace y no llame al número que vino en él.'), t('Antes de qualquer pagamento, mostre a mensagem para alguém.', 'Before any payment, show the message to someone.', 'Antes de cualquier pago, muestre el mensaje a alguien.')]
   return (
     <div className="agora">
-      <h3>{t('O que fazer agora', 'What to do now')}</h3>
+      <h3>{t('O que fazer agora', 'What to do now', 'Qué hacer ahora')}</h3>
       <ol>{passos.map((p) => <li key={p}>{p}</li>)}</ol>
       <div className="acoes">
-        <button type="button" onClick={mandar}>{ok ? t('Copiado', 'Copied') : t('Mandar para alguém de confiança', 'Send to someone you trust')}</button>
-        {'speechSynthesis' in window && <button type="button" onClick={falar}>{t('Ouvir a leitura', 'Listen to the reading')}</button>}
-        <a href="#/cai">{t('Já caí, e agora?', 'I already fell for it')}</a>
+        <button type="button" onClick={mandar}>{ok ? t('Copiado', 'Copied', 'Copiado') : t('Mandar para alguém de confiança', 'Send to someone you trust', 'Enviar a alguien de confianza')}</button>
+        {'speechSynthesis' in window && <button type="button" onClick={falar}>{t('Ouvir a leitura', 'Listen to the reading', 'Escuchar la lectura')}</button>}
+        <a href="#/cai">{t('Já caí, e agora?', 'I already fell for it', 'Ya caí, ¿y ahora?')}</a>
       </div>
     </div>
   )
@@ -192,36 +193,36 @@ export function Leitor() {
   return (
     <div className="mesa" onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith('image/')); if (f) { e.preventDefault(); void lerPrint(f) } }}>
       <div className="folha">
-        <div className="exemplos" role="group" aria-label={t('Exemplos', 'Samples')}>
+        <div className="exemplos" role="group" aria-label={t('Exemplos', 'Samples', 'Ejemplos')}>
           {RECEBIDAS.map((e) => <button key={e.id} type="button" aria-pressed={e.texto === texto} onClick={() => { setTexto(e.texto); setNu(false) }}>{b(e.nome)}</button>)}
         </div>
-        <Campo valor={texto} mudar={setTexto} leitura={leitura} foco={foco} semPressao={nu} rotulo={t('Mensagem recebida', 'Message received')} dica={t('Cole aqui a mensagem', 'Paste the message here')} />
-        {l === 'en' && exemplo && <p className="traducao">{exemplo.en}</p>}
+        <Campo valor={texto} mudar={setTexto} leitura={leitura} foco={foco} semPressao={nu} rotulo={t('Mensagem recebida', 'Message received', 'Mensaje recibido')} dica={t('Cole aqui a mensagem', 'Paste the message here', 'Pegue aquí el mensaje')} />
+        {l !== 'pt' && exemplo && <p className="traducao">{l === 'es' ? exemplo.es : exemplo.en}</p>}
         <div className="ferramentas">
-          <button type="button" onClick={() => setTexto('')}>{t('Limpar', 'Clear')}</button>
-          <label className="arquivo">{print.estado === 'lendo' ? t(`Lendo o print, ${Math.round(print.parte * 100)}%`, `Reading the screenshot, ${Math.round(print.parte * 100)}%`) : t('Ler um print', 'Read a screenshot')}<input type="file" accept="image/*" onChange={(e) => { void lerPrint(e.target.files?.[0]); e.target.value = '' }} /></label>
-          {temPressao && <button type="button" aria-pressed={nu} onClick={() => setNu(!nu)}>{nu ? t('Voltar a pressão', 'Bring the pressure back') : t('Tirar a pressão', 'Remove the pressure')}</button>}
+          <button type="button" onClick={() => setTexto('')}>{t('Limpar', 'Clear', 'Limpiar')}</button>
+          <label className="arquivo">{print.estado === 'lendo' ? t(`Lendo o print, ${Math.round(print.parte * 100)}%`, `Reading the screenshot, ${Math.round(print.parte * 100)}%`, `Leyendo la captura, ${Math.round(print.parte * 100)}%`) : t('Ler um print', 'Read a screenshot', 'Leer una captura')}<input type="file" accept="image/*" onChange={(e) => { void lerPrint(e.target.files?.[0]); e.target.value = '' }} /></label>
+          {temPressao && <button type="button" aria-pressed={nu} onClick={() => setNu(!nu)}>{nu ? t('Voltar a pressão', 'Bring the pressure back', 'Devolver la presión') : t('Tirar a pressão', 'Remove the pressure', 'Quitar la presión')}</button>}
         </div>
-        {print.estado === 'erro' && <p className="aviso">{t('Não consegui ler esse print. Tente recortar só a mensagem.', 'I could not read that screenshot. Try cropping to the message.')}</p>}
-        {!leitura.legivel && texto.trim().length > 12 && <p className="aviso">{t('Eu leio português do Brasil. Este texto é curto demais ou está em outra língua, então a leitura pode errar.', 'I read Brazilian Portuguese. This text is too short or in another language, so the reading may be wrong.')}</p>}
+        {print.estado === 'erro' && <p className="aviso">{t('Não consegui ler esse print. Tente recortar só a mensagem.', 'I could not read that screenshot. Try cropping to the message.', 'No pude leer esa captura. Pruebe recortar solo el mensaje.')}</p>}
+        {!leitura.legivel && texto.trim().length > 12 && <p className="aviso">{t('Eu leio português do Brasil. Este texto é curto demais ou está em outra língua, então a leitura pode errar.', 'I read Brazilian Portuguese. This text is too short or in another language, so the reading may be wrong.', 'Leo portugués de Brasil. Este texto es demasiado corto o está en otra lengua, así que la lectura puede fallar.')}</p>}
         <fieldset className="contexto">
-          <legend>{t('O que só você sabe', 'What only you know')}</legend>
-          <label>{t('Quem mandou', 'Sender')}
+          <legend>{t('O que só você sabe', 'What only you know', 'Lo que solo usted sabe')}</legend>
+          <label>{t('Quem mandou', 'Sender', 'Quién lo envió')}
             <select value={ctx.remetente ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, remetente: e.target.value as NonNullable<Contexto['remetente']> })}>
-              <option value="nao-sei">{t('não sei dizer', 'not sure')}</option>
-              <option value="desconhecido">{t('número que não conheço', 'a number I do not know')}</option>
-              <option value="contato">{t('contato salvo', 'a saved contact')}</option>
+              <option value="nao-sei">{t('não sei dizer', 'not sure', 'no sé decir')}</option>
+              <option value="desconhecido">{t('número que não conheço', 'a number I do not know', 'un número que no conozco')}</option>
+              <option value="contato">{t('contato salvo', 'a saved contact', 'un contacto guardado')}</option>
             </select>
           </label>
-          <label>{t('Você esperava por ela?', 'Were you expecting it?')}
+          <label>{t('Você esperava por ela?', 'Were you expecting it?', '¿Lo esperaba?')}
             <select value={ctx.esperava ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, esperava: e.target.value as NonNullable<Contexto['esperava']> })}>
-              <option value="nao-sei">{t('não sei dizer', 'not sure')}</option>
-              <option value="nao">{t('não', 'no')}</option>
-              <option value="sim">{t('sim', 'yes')}</option>
+              <option value="nao-sei">{t('não sei dizer', 'not sure', 'no sé decir')}</option>
+              <option value="nao">{t('não', 'no', 'no')}</option>
+              <option value="sim">{t('sim', 'yes', 'sí')}</option>
             </select>
           </label>
         </fieldset>
-        <p className="privado">{t('O texto não sai do seu aparelho. Não há servidor.', 'The text never leaves your device. There is no server.')}</p>
+        <p className="privado">{t('O texto não sai do seu aparelho. Não há servidor.', 'The text never leaves your device. There is no server.', 'El texto no sale de su aparato. No hay servidor.')}</p>
       </div>
       <div className="margem">
         {texto.trim() ? (
@@ -231,7 +232,7 @@ export function Leitor() {
             <Agora leitura={leitura} />
             <Conta leitura={leitura} />
           </>
-        ) : <p className="vazio">{t('Cole uma mensagem ou escolha um exemplo.', 'Paste a message or pick a sample.')}</p>}
+        ) : <p className="vazio">{t('Cole uma mensagem ou escolha um exemplo.', 'Paste a message or pick a sample.', 'Pegue un mensaje o elija un ejemplo.')}</p>}
       </div>
     </div>
   )

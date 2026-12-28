@@ -1,8 +1,8 @@
 /** Os três eixos da leitura: como a mensagem empurra, o que ela quer e o que dá para conferir. */
 export type Eixo = 'pressao' | 'pedido' | 'prova'
 
-/** Texto nas duas línguas da interface. */
-export type Bi = { pt: string; en: string }
+/** Texto nas três línguas da interface. O motor lê mensagens em português do Brasil. */
+export type Bi = { pt: string; en: string; es: string }
 
 /** Trecho do texto original. `fim` é exclusivo. */
 export type Trecho = { inicio: number; fim: number }

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 site/dist/
+site/public/ocr/
 .DS_Store
 *.log
 test-results/

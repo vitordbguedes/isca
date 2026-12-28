@@ -6,6 +6,8 @@ import { createWorker, OEM, PSM } from 'tesseract.js'
  */
 export async function textoDoPrint(imagem: File | Blob, andamento: (parte: number) => void): Promise<string> {
   const base = new URL('./ocr/', document.baseURI).href
+  const pronto = await fetch(`${base}worker.min.js`, { method: 'HEAD' }).then((r) => r.ok).catch(() => false)
+  if (!pronto) throw new Error('ocr ausente')
   const w = await createWorker('por', OEM.LSTM_ONLY, {
     workerPath: `${base}worker.min.js`, corePath: base, langPath: base, gzip: true, workerBlobURL: false,
     logger: (m) => { if (m.status === 'recognizing text') andamento(m.progress) },

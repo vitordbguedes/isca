@@ -43,14 +43,14 @@ export const sigmoide = (z: number): number => 1 / (1 + Math.exp(-z))
 export type Combinacao = { id: string; nome: Bi; tem: (ids: Set<string>) => boolean }
 
 const algum = (ids: Set<string>, ...x: string[]): boolean => x.some((i) => ids.has(i))
-const bi = (pt: string, en: string): Bi => ({ pt, en })
+const bi = (pt: string, en: string, es: string): Bi => ({ pt, en, es })
 
 /** Um sinal sozinho aparece em mensagem honesta. O golpe costuma estar na combinação. */
 export const COMBINACOES: Combinacao[] = [
-  { id: 'ameaca+acao', nome: bi('Ameaça com saída imediata', 'Threat with an instant way out'), tem: (s) => algum(s, 'ameaca', 'alarme', 'pendencia') && algum(s, 'abrir-link', 'dar-dados', 'dar-codigo', 'instalar') },
-  { id: 'alarme+ligar', nome: bi('Susto com telefone pronto', 'Scare with a phone number ready'), tem: (s) => s.has('alarme') && algum(s, 'ligar', 'responder') },
-  { id: 'ganho+acao', nome: bi('Prêmio que pede algo antes', 'Prize that asks for something first'), tem: (s) => algum(s, 'ganho', 'dinheiro-facil') && algum(s, 'pagar', 'dar-dados', 'dar-codigo', 'mudar-canal', 'ligar') },
-  { id: 'familia+dinheiro', nome: bi('Parente com número novo e pressa', 'Relative with a new number and a rush'), tem: (s) => algum(s, 'afeto', 'comocao', 'numero-novo') && algum(s, 'pagar', 'emprestar', 'devolver', 'mudar-canal') },
-  { id: 'autoridade+acao', nome: bi('Autoridade que cobra na hora', 'Authority demanding action now'), tem: (s) => s.has('autoridade') && algum(s, 'pagar', 'ligar', 'dar-dados', 'dar-codigo', 'abrir-link', 'instalar') },
-  { id: 'pressa+pagar', nome: bi('Pagamento com pressa', 'Rushed payment'), tem: (s) => algum(s, 'prazo', 'ameaca') && s.has('pagar') },
+  { id: 'ameaca+acao', nome: bi('Ameaça com saída imediata', 'Threat with an instant way out', 'Amenaza con salida inmediata'), tem: (s) => algum(s, 'ameaca', 'alarme', 'pendencia') && algum(s, 'abrir-link', 'dar-dados', 'dar-codigo', 'instalar') },
+  { id: 'alarme+ligar', nome: bi('Susto com telefone pronto', 'Scare with a phone number ready', 'Susto con teléfono listo'), tem: (s) => s.has('alarme') && algum(s, 'ligar', 'responder') },
+  { id: 'ganho+acao', nome: bi('Prêmio que pede algo antes', 'Prize that asks for something first', 'Premio que pide algo antes'), tem: (s) => algum(s, 'ganho', 'dinheiro-facil') && algum(s, 'pagar', 'dar-dados', 'dar-codigo', 'mudar-canal', 'ligar') },
+  { id: 'familia+dinheiro', nome: bi('Parente com número novo e pressa', 'Relative with a new number and a rush', 'Pariente con número nuevo y prisa'), tem: (s) => algum(s, 'afeto', 'comocao', 'numero-novo') && algum(s, 'pagar', 'emprestar', 'devolver', 'mudar-canal') },
+  { id: 'autoridade+acao', nome: bi('Autoridade que cobra na hora', 'Authority demanding action now', 'Autoridad que cobra en el momento'), tem: (s) => s.has('autoridade') && algum(s, 'pagar', 'ligar', 'dar-dados', 'dar-codigo', 'abrir-link', 'instalar') },
+  { id: 'pressa+pagar', nome: bi('Pagamento com pressa', 'Rushed payment', 'Pago con prisa'), tem: (s) => algum(s, 'prazo', 'ameaca') && s.has('pagar') },
 ]
