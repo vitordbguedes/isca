@@ -51,15 +51,15 @@ export function montarCena(canvas: HTMLCanvasElement): Cena {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' })
   r.shadowMap.enabled = true
   r.shadowMap.type = THREE.PCFShadowMap
-  r.toneMapping = THREE.ACESFilmicToneMapping
-  r.toneMappingExposure = 1.05
+  r.toneMapping = THREE.NeutralToneMapping
+  r.toneMappingExposure = 0.92
   const cena = new THREE.Scene()
   const pm = new THREE.PMREMGenerator(r)
   const ambiente = pm.fromScene(new RoomEnvironment(), 0.03).texture
   cena.environment = ambiente
-  cena.environmentIntensity = 0.75
+  cena.environmentIntensity = 0.55
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
-  const sol = new THREE.DirectionalLight('#fff3cf', 3.1)
+  const sol = new THREE.DirectionalLight('#fff6dc', 2.5)
   sol.position.set(-5, 11, 6)
   sol.castShadow = true
   sol.shadow.mapSize.set(1024, 1024)
@@ -160,7 +160,7 @@ export function montarCena(canvas: HTMLCanvasElement): Cena {
     for (const b of f.blocos) {
       if (b.linha >= linhas.length) continue
       const eixo = b.camadas.some((x) => x.eixo === 'pedido') ? 'pedido' : b.camadas.some((x) => x.eixo === 'prova') ? 'prova' : 'pressao'
-      const h = Math.min(1.5, 0.2 + alturaDe(b) * 0.3)
+      const h = Math.min(0.72, 0.16 + alturaDe(b) * 0.13)
       const w = b.n * L + 0.1
       const fundoCor = eixo === 'pedido' ? AMARELO : eixo === 'prova' ? '#f7f7f2' : '#2b2a24'
       const tinta = eixo === 'pressao' ? AMARELO : PRETO
@@ -264,7 +264,7 @@ export function montarCena(canvas: HTMLCanvasElement): Cena {
     luzLeitura.position.set(0, 0.16, -fundo / 2 + 0.2 + lido * (fundo - 0.4))
     luzLeitura.visible = !parado && s < 3.4
     const desce = temIsca ? suave((s - 2.6) / 1.8) * (1 - volta) : 0
-    anzol.position.set(alvo.x - 0.45, alvo.y + (1 - desce) * 7 + Math.sin(tempo * 1.1) * 0.05, alvo.z)
+    anzol.position.set(alvo.x - 0.45, alvo.y + 0.02 + (1 - desce) * 7 + Math.sin(tempo * 1.1) * 0.05, alvo.z)
     anzol.rotation.y = -0.5 + Math.sin(tempo * 0.7) * 0.16
     anzol.visible = temIsca && desce > 0.01
     pt.x += (pt.ax - pt.x) * 0.06

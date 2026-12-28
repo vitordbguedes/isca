@@ -18,5 +18,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["motor", "modelo", "cli", "mcp", "site", "testes", "*.ts"]
+  "include": ["e2e", "playwright.config.ts", "motor", "modelo", "cli", "mcp", "site", "testes", "*.ts"]
 }

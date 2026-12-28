@@ -8,7 +8,6 @@ import { avaliarEndereco } from '../motor/dominios.ts'
 import { ler } from '../motor/ler.ts'
 import { MARCAS } from '../motor/marcas.ts'
 import { PESOS } from '../motor/modelo.ts'
-import { revisar } from '../motor/revisar.ts'
 import { carregar, lerCsv, PRIVADO } from './corpus.ts'
 
 const RAIZ = new URL('..', import.meta.url).pathname
@@ -128,7 +127,9 @@ const evidencia = {
 }
 mkdirSync(join(RAIZ, 'dados/medidas'), { recursive: true })
 writeFileSync(join(RAIZ, 'dados/medidas/evidencia.json'), JSON.stringify(evidencia, null, 1) + '\n')
-writeFileSync(join(RAIZ, 'dados/medidas/notas.csv'), 'id,origem,golpe,juntos,so_regras,so_texto,revisada\n' + notas.map((n) => [n.id, n.origem, +n.golpe, n.juntos, n.so_regras, n.so_texto, n.origem === 'modelo-de-marca' ? n.so_trocas : ''].join(',')).join('\n') + '\n')
-void revisar
+// O nome da plataforma não entra na tabela pública: o achado é sobre o texto pronto, não sobre quem publicou.
+const fontes = [...new Set(grupos.marcas.map((n) => n.fonte))].sort()
+const idPublico = (n: Nota) => (n.origem === 'modelo-de-marca' ? `fonte${fontes.indexOf(n.fonte) + 1}-${n.id.split('-').at(-1)}` : n.id)
+writeFileSync(join(RAIZ, 'dados/medidas/notas.csv'), 'id,origem,golpe,juntos,so_regras,so_texto,revisada\n' + notas.map((n) => [idPublico(n), n.origem, +n.golpe, n.juntos, n.so_regras, n.so_texto, n.origem === 'modelo-de-marca' ? n.so_trocas : ''].join(',')).join('\n') + '\n')
 const { validacao, marcas, curvas, telegram: tel, whatsapp, enderecos, tempo_ms } = evidencia
 console.log(JSON.stringify({ comparacao, marcas: { antes: marcas.antes, depois: marcas.depois, prova: marcas.com_prova }, cats, auc: [curvas.auc_antes, curvas.auc_depois], tel, whatsapp, falsos: enderecos.falsos.map((f) => [f.tecnica, f.pegos, f.n, f.escaparam.join(' ')]), populares, tempo_ms, sms: validacao['sms'], dia: validacao['dia'] }))

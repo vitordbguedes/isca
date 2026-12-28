@@ -9,7 +9,7 @@ export function montarCurvas(canvas: HTMLCanvasElement, golpes: number[], marcas
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   r.shadowMap.enabled = true
   r.shadowMap.type = THREE.PCFShadowMap
-  r.toneMapping = THREE.ACESFilmicToneMapping
+  r.toneMapping = THREE.NeutralToneMapping
   const cena = new THREE.Scene()
   const pm = new THREE.PMREMGenerator(r)
   const amb = pm.fromScene(new RoomEnvironment(), 0.03).texture

@@ -1,0 +1,23 @@
+{
+  "slug": "isca",
+  "nome": "Isca",
+  "estado": "mvp",
+  "periodo": "2026",
+  "frase": {
+    "pt": "Lê mensagens suspeitas e mostra como elas empurram, o que pedem e o que dá para conferir. Ajuda quem recebe a não cair e a marca a não parecer golpe.",
+    "en": "Reads suspicious messages and shows how they push, what they ask for and what can be checked. Helps people avoid scams and helps brands not sound like one.",
+    "es": "Lee mensajes sospechosos y muestra cómo empujan, qué piden y qué se puede comprobar. Ayuda a quien recibe a no caer y a la marca a no parecer un fraude.",
+    "it": "Legge i messaggi sospetti e mostra come spingono, cosa chiedono e cosa si può verificare. Aiuta chi li riceve a non cascarci e i marchi a non sembrare una truffa.",
+    "fr": "Lit les messages suspects et montre comment ils poussent, ce qu'ils demandent et ce qui peut être vérifié. Aide les gens à éviter l'arnaque et les marques à ne pas y ressembler."
+  },
+  "site": "https://vitordbguedes.github.io/isca/",
+  "repo": "https://github.com/vitordbguedes/isca",
+  "repo_publico": false,
+  "dados": "reais",
+  "numeros": [
+    { "valor": "86,6%", "rotulo": { "pt": "de 201 golpes reais por SMS receberam alerta", "en": "of 201 real scam texts raised an alert", "es": "de 201 fraudes reales por SMS recibieron alerta", "it": "di 201 truffe reali via SMS hanno generato un avviso", "fr": "de 201 arnaques réelles par SMS ont déclenché une alerte" }, "fonte": "dados/medidas/evidencia.json, validação cruzada por família" },
+    { "valor": "31 para 4", "rotulo": { "pt": "de 202 modelos de marca que parecem golpe, antes e depois da revisão", "en": "of 202 brand templates that look like scams, before and after the review", "es": "de 202 modelos de marca que parecen fraude, antes y después de la revisión", "it": "di 202 modelli di marca che sembrano truffe, prima e dopo la revisione", "fr": "de 202 modèles de marque qui ressemblent à une arnaque, avant et après la révision" }, "fonte": "dados/medidas/evidencia.json, avaliado por modelo que não viu a fonte" },
+    { "valor": "7,1%", "rotulo": { "pt": "de alarme falso em 155 mensagens comuns", "en": "false alarms on 155 everyday messages", "es": "de falsa alarma en 155 mensajes comunes", "it": "di falsi allarmi su 155 messaggi comuni", "fr": "de fausses alertes sur 155 messages courants" }, "fonte": "dados/medidas/evidencia.json" }
+  ],
+  "stack": ["TypeScript", "React", "Three.js", "scikit-learn", "Tesseract", "MCP"]
+}

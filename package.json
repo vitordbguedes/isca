@@ -1,10 +1,10 @@
 {
   "name": "isca",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Lê mensagens suspeitas em português: mostra como a mensagem empurra, o que ela pede e o que dá para conferir. Para quem recebe e para quem envia.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "author": "Vitor Guedes",
   "engines": {
     "node": ">=22.18"
@@ -51,5 +51,9 @@
     "tesseract.js": "^7.0.0",
     "three": "^0.188.0",
     "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vitordbguedes/isca.git"
   }
 }

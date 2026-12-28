@@ -1,6 +1,7 @@
 /**
  * Endereços oficiais de marcas que aparecem em golpe no Brasil.
  * Cada domínio .br foi conferido no registro.br (RDAP) em 27/12/2026: o titular é a empresa ou o grupo dono da marca.
+ * Exceção: google.com.br entrou pela presença na lista de mais acessados, sem consulta ao registro.br.
  * Os que não terminam em .br foram conferidos pela presença na lista de domínios mais acessados da Cisco Umbrella.
  * Quatro candidatos ficaram de fora porque o titular é outra empresa: uber.com.br, 99app.com.br, jtexpress.com.br e shopeepay.com.br.
  */

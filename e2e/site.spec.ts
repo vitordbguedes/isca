@@ -1,0 +1,111 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+const ROTAS = ['', 'cai', 'marcas', 'treino', 'estudo']
+const abrir = (p: Page, rota = '', lang = 'pt') => p.goto(`./?lang=${lang}#/${rota}`)
+
+test('nenhum pedido sai do site e nenhuma página dá erro', async ({ page, baseURL }) => {
+  const fora: string[] = []
+  const erros: string[] = []
+  page.on('request', (r) => { if (!/^(blob|data):/.test(r.url()) && !r.url().startsWith(baseURL!)) fora.push(r.url()) })
+  page.on('pageerror', (e) => erros.push(e.message))
+  page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()) })
+  for (const r of ROTAS) {
+    await abrir(page, r)
+    await expect(page.locator('h1')).toHaveCount(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), r).toBeLessThanOrEqual(0)
+  }
+  expect(fora).toEqual([])
+  expect(erros).toEqual([])
+})
+
+for (const lang of ['pt', 'en', 'es']) {
+  test(`acessibilidade em ${lang}`, async ({ page }) => {
+    for (const r of ROTAS) {
+      await abrir(page, r, lang)
+      await expect(page.locator('html')).toHaveAttribute('lang', lang === 'pt' ? 'pt-BR' : lang)
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map((v) => `${r} ${v.id}: ${v.nodes[0]?.target} ${v.nodes[0]?.failureSummary ?? ''}`)).toEqual([])
+    }
+  })
+}
+
+test('italiano e francês do portfólio caem no inglês', async ({ page }) => {
+  await abrir(page, '', 'it')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+test('o campo e o veredito aparecem na primeira tela', async ({ page }) => {
+  await abrir(page)
+  await expect(page.getByTestId('mensagem')).toBeInViewport({ ratio: 1 })
+  await expect(page.getByTestId('veredito')).toBeInViewport({ ratio: 0.6 })
+})
+
+test('lê a mensagem e tira a pressão', async ({ page }) => {
+  await abrir(page)
+  await page.getByTestId('mensagem').fill('Mãe, troquei de número. Preciso pagar um boleto de R$ 890,00 urgente, me ajuda?')
+  await expect(page.getByTestId('veredito')).not.toHaveAttribute('data-nivel', 'sem-sinal')
+  await page.getByRole('button', { name: 'Tirar a pressão' }).click()
+  await expect(page.getByTestId('nua')).toContainText('Pague R$ 890,00.')
+  await page.getByRole('button', { name: 'Voltar à mensagem' }).click()
+  await expect(page.getByTestId('mensagem')).toHaveValue(/troquei de número/)
+  await page.getByRole('button', { name: 'Recado de casa' }).click()
+  await expect(page.getByTestId('veredito')).toContainText('Isso não é garantia')
+})
+
+test('a cena em 3D monta', async ({ page }) => {
+  await abrir(page)
+  await expect(page.locator('.cena')).toHaveAttribute('data-pronta', 'sim', { timeout: 20_000 })
+})
+
+test('lê um print no aparelho', async ({ page }) => {
+  await abrir(page)
+  const p = await page.context().newPage()
+  await p.setContent('<p style="font:28px Arial;width:640px;padding:20px;background:#fff">Sua encomenda está retida. Pague a taxa de R$ 32,90 hoje.</p>')
+  const buffer = await p.locator('p').screenshot()
+  await p.close()
+  await page.locator('input[type=file]').setInputFiles({ name: 'print.png', mimeType: 'image/png', buffer })
+  await expect(page.getByTestId('mensagem')).toHaveValue(/encomenda está retida.*32,90/, { timeout: 45_000 })
+})
+
+test('mostra o prazo do Pix e preenche os textos', async ({ page }) => {
+  await abrir(page, 'cai')
+  await expect(page.getByTestId('prazo')).toContainText('80')
+  await page.getByLabel('Valor').fill('1.450,00')
+  await expect(page.locator('.pronto').first()).toContainText('R$ 1.450,00')
+  const baixa = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Pôr os prazos no calendário' }).click()
+  expect((await baixa).suggestedFilename()).toBe('isca-prazos.ics')
+  await page.getByRole('checkbox', { name: 'Fiz um Pix' }).uncheck()
+  await page.getByRole('checkbox', { name: 'Perdi o WhatsApp' }).check()
+  await expect(page.getByTestId('prazo')).toHaveCount(0)
+  await expect(page.getByText('Instale o WhatsApp de novo e entre com o seu número.')).toBeVisible()
+})
+
+test('a marca recusa uma troca e revisa a campanha', async ({ page }) => {
+  await abrir(page, 'marcas')
+  await expect(page.getByTestId('sugerido')).not.toContainText('AVISO FINAL')
+  await page.locator('.trocas input').first().uncheck()
+  await expect(page.getByTestId('sugerido')).toContainText('AVISO FINAL')
+  await page.getByTestId('lote').fill('mensagem;volume\n"AVISO FINAL: sua fatura venceu. Evite multas e juros pagando agora: https://pag.example/f82k";1000\nSeu pedido final 2231 saiu para entrega. Acompanhe no nosso app.;500')
+  await expect(page.getByTestId('total')).toContainText(/1\.500.*1\.000/)
+})
+
+test('o treino vai até o fim e conta os dois erros', async ({ page }) => {
+  await abrir(page, 'treino')
+  for (let i = 0; i < 10; i++) {
+    await page.getByRole('button', { name: 'É golpe' }).click()
+    await page.getByRole('button', { name: /Próxima|Ver o resultado/ }).click()
+  }
+  await expect(page.getByTestId('treino-fim')).toContainText('pegou 5 de 5 golpes e recusou 5 de 5 mensagens verdadeiras')
+})
+
+test('abre sem internet depois da primeira visita', async ({ page, context }) => {
+  await abrir(page)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await page.waitForTimeout(800)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByTestId('mensagem')).toBeVisible()
+})

@@ -1,51 +1,81 @@
 # Isca
 
-Lê mensagens suspeitas em português do Brasil. Mostra como a mensagem empurra, o que ela pede e o que dá para conferir. Serve para quem recebe e para quem envia.
+O golpe e a promoção empurram do mesmo jeito. A Isca lê uma mensagem em português e separa três coisas: como ela empurra, o que ela pede e o que dá para conferir. Serve para quem recebe e para quem envia.
 
-A interface abre em português, inglês e espanhol, com os botões PT, EN e ES no topo. A leitura em si é de mensagens em português do Brasil.
+Projeto de Vitor Guedes. MVP, sem usuários ainda.
 
-O texto não sai do aparelho. Não há servidor.
+## O problema
+
+- 15,8% dos brasileiros perderam dinheiro em golpe por internet ou telefone em 12 meses, cerca de 26 milhões de pessoas ([Datafolha e FBSP, 2026](https://forumseguranca.org.br/wp-content/uploads/2026/05/os-gatilhos-da-inseguranca-resumo-executivo-2026.pdf), p. 9).
+- 53% dos consumidores já confundiram uma mensagem verdadeira de marca com fraude ([Sinch, 2025](https://www.terra.com.br/economia/financas-pessoais/53-dos-consumidores-ja-confundiram-mensagens-legitimas-com-golpes,a26e65fdffefecca926f4bb55c424b55r1co5k9e.html); a notícia não informa a amostra).
+
+Ensinar a desconfiar resolve metade. A outra metade é a marca parar de escrever como o golpista.
 
 ## O que ela faz
 
-- Marca pressão, pedido e prova no texto colado.
-- Dá um nível: parece golpe, melhor conferir, ou sem sinal. Sem sinal não é garantia.
-- Confere o endereço do link contra uma lista de marcas, sem abrir a página.
-- Na página de quem envia, sugere trocas que tiram o que o golpe também usa.
-- Lê um print no próprio aparelho quando os arquivos de OCR estão no site.
+| Página | Para quem | O que entrega |
+|---|---|---|
+| Ler | quem recebe | Mensagem marcada, nota aberta, roteiro do golpe e o botão que tira a pressão e mostra só o pedido. Lê print no próprio aparelho |
+| Já caí | quem perdeu dinheiro ou acesso | Passos em ordem, prazo de 80 dias do Pix, links oficiais, textos prontos e lembrete no calendário |
+| Marcas | quem envia | Trocas que se aceitam uma a uma, nota antes e depois, e a campanha inteira em CSV, com peso pelo volume |
+| Treino | qualquer pessoa | Dez mensagens. Conta o golpe que passou e a mensagem boa recusada |
+| Evidência | quem avalia | Método, medidas, erros e limites |
 
-## Números
+O texto não sai do aparelho: não há servidor, conta nem medição de acesso.
 
-Os números abaixo saem de `dados/medidas/evidencia.json`, gerado em 27/12/2026.
+## Como decide
 
-| Recorte | Mensagens | Confira | Golpe |
-| --- | --- | --- | --- |
-| SMS | 201 | 86,6% | 65,2% |
-| Recentes | 120 | 98,3% | 83,3% |
-| Escritas | 84 | 91,7% | 60,7% |
-| Dia a dia | 155 | 7,1% | 1,3% |
-| Marcas, antes da revisão | 202 | 15,3% | 3,0% |
-| Marcas, depois das trocas | 202 | 2,0% | 0% |
+1. **Regras** acham 34 sinais, cada um com o motivo escrito.
+2. **Endereço**: compara o link com 122 domínios de 80 marcas, sem abrir a página.
+3. **Modelo**: regressão logística que aprendeu, em 771 mensagens, quanto pesa cada sinal e cada palavra.
+4. **Regras fixas** passam na frente da conta. Pedir código ou senha é golpe, qualquer que seja a nota.
 
-O corpus de treino tem 771 mensagens em 227 famílias. A leitura mediana no conjunto medido ficou em 0,18 ms.
+O desenho está em [docs/arquitetura.md](docs/arquitetura.md) e os motivos em [docs/decisoes](docs/decisoes).
+
+## Evidência
+
+Cada mensagem foi avaliada por um modelo que não viu nenhuma da mesma família. Intervalo de 95%, sorteando famílias.
+
+| Grupo | Mensagens | Com alerta | Intervalo |
+|---|---|---|---|
+| Golpes reais por SMS | 201 | 86,6% | 81% a 92% |
+| Golpes de 2026, reconstruídos de relatos | 120 | 98,3% | 95% a 100% |
+| Golpes escritos para o projeto | 84 | 91,7% | 85% a 98% |
+| Mensagens comuns, onde o certo é zero | 155 | 7,1% | 2% a 13% |
+| Modelos prontos de marca, onde o certo é zero | 202 | 15,3% | 6% a 28% |
+| Os mesmos modelos, depois da revisão | 202 | 2,0% | 0% a 5% |
+
+Os modelos são textos que plataformas de mensageria e de e-commerce publicam para as empresas copiarem: 31 de 202 parecem golpe, e 4 depois das trocas da Isca.
+
+## Limites
+
+- **Falha em grupos do Telegram.** Em 490 mensagens com rótulo humano, percebeu 16 de 80 golpes (20,0%), com 8,8% de alarme falso. A separação ficou no nível do acaso (AUC 0,483). Não use para isso.
+- **Eu li os erros.** Escrevi regras depois de ver mensagens do conjunto de SMS. A validação mede bem os pesos e é otimista sobre as regras.
+- **A nota não é a chance real de golpe.** No treino, golpe e mensagem boa pesam igual.
+- **Os endereços falsos do teste foram gerados por mim**, com oito truques conhecidos. Pega 565 de 580.
+- **Ninguém de fora testou.** O efeito em golpe evitado ou em resultado de campanha é hipótese.
+- Lê português do Brasil. A interface também abre em inglês e espanhol.
 
 ## Como rodar
 
-Precisa do Node 22.18 ou mais novo.
+Node 22.18 ou mais novo.
 
 ```sh
 npm install
-npm run dev
-npm run verificar
+npm run dev                                           # site
+npm run verificar                                     # lint, tipos, testes e build
+npm run e2e                                           # testes no navegador
 node cli/isca.ts "Cole aqui a mensagem"
+node cli/isca.ts lote mensagens.csv --limite 51       # barra a campanha no CI
+npm run mcp                                           # as mesmas regras para um assistente
 ```
 
-`npm run verificar` roda lint, tipos, testes e o build do site.
+Treinar de novo pede parte dos dados que não está aqui. O motivo e as fontes estão em [docs/dados.md](docs/dados.md).
 
-## English
+## In English
 
-Isca reads suspicious messages in Brazilian Portuguese and shows pressure, request and what can be checked. The interface is in Portuguese, English and Spanish. The detector is not a native reader of English or Spanish messages. The text stays on the device.
+Isca reads Brazilian Portuguese messages and separates three things: how they push, what they ask for and what can be checked. It helps people spot scams and helps brands stop sounding like them. It runs on the device, in Portuguese, English and Spanish. In validation it flagged 86.6% of 201 real scam texts, with alerts on 7.1% of everyday messages. It fails on Telegram groups, and nobody outside the project has tested it yet.
 
-## Español
+---
 
-Isca lee mensajes sospechosos en portugués de Brasil y muestra la presión, el pedido y lo que se puede comprobar. La interfaz está en portugués, inglés y español. El detector no lee mensajes en inglés o español como lengua propia. El texto no sale del aparato.
+© 2026 Vitor Guedes. Todos os direitos reservados. O código está público para leitura e avaliação; veja [LICENSE](LICENSE) e [TERCEIROS.md](TERCEIROS.md).
