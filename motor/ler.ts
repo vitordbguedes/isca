@@ -64,10 +64,8 @@ export function ler(texto: string, contexto: Contexto = {}, pesos: Pesos = PESOS
   // Contexto bom não apaga pedido perigoso: na dúvida, a leitura sobe e nunca desce.
   else if (nivel === 'sem-sinal' && (s.links.some((l) => l.situacao === 'outra-marca') || ids.has('numero-novo') || ids.has('devolver'))) nivel = 'confira'
 
-  // O modelo não aprende peso de endereço, porque a base pública esconde os links. Aqui ele só serve para o desenho.
-  const PISO: Record<string, number> = { 'imita-marca': 3, 'outra-marca': 1.6, 'link-escondido': 0.9 }
   const forca = (eixo: Eixo): number => {
-    const x = achados.filter((a) => a.eixo === eixo && a.sentido === 'contra').reduce((v, a) => v + Math.max(a.peso, PISO[a.id] ?? 0.25), 0)
+    const x = achados.filter((a) => a.eixo === eixo && a.sentido === 'contra').reduce((v, a) => v + pesoDesenho(a), 0)
     const f = achados.filter((a) => a.eixo === eixo && a.sentido === 'favor').reduce((v, a) => v + Math.max(-a.peso, 0.25), 0)
     return Math.max(0, 1 - Math.exp(-(x - f) / 1.4))
   }
@@ -78,6 +76,12 @@ export function ler(texto: string, contexto: Contexto = {}, pesos: Pesos = PESOS
     legivel: pareceportugues(s.plano.texto),
   }
 }
+
+// O modelo não aprende peso de endereço, porque a base pública esconde os links. Aqui ele só serve para o desenho.
+const PISO: Record<string, number> = { 'imita-marca': 3, 'outra-marca': 1.6, 'link-escondido': 0.9 }
+
+/** Quanto um sinal contra pesa no desenho: o peso aprendido, ou o piso quando o modelo não aprende aquele sinal. */
+export const pesoDesenho = (a: Achado): number => Math.max(a.peso, PISO[a.id] ?? 0.25)
 
 export const pedeAlgo = (l: Leitura): boolean => l.achados.some((a) => PEDIDO_FORTE.includes(a.id))
 export { GOLPES }

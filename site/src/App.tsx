@@ -3,6 +3,7 @@ import { Cai } from './Cai.tsx'
 import { Envia } from './Envia.tsx'
 import { Leitor } from './Leitor.tsx'
 import { LINGUAS, useLingua, type Lingua } from './lingua.tsx'
+import { Maquete } from './Maquete.tsx'
 
 type Pagina = 'ler' | 'cai' | 'envia'
 
@@ -40,6 +41,7 @@ export function App() {
         </div>
       </header>
       {pagina === 'ler' && <p className="lema">{t('Cole uma mensagem em português do Brasil. A Isca mostra como ela empurra, o que ela pede e o que dá para conferir.', 'Paste a message in Brazilian Portuguese. Isca shows how it pushes, what it asks for and what can be checked.', 'Pegue un mensaje en portugués de Brasil. Isca muestra cómo empuja, qué pide y qué se puede comprobar.')}</p>}
+      {pagina === 'ler' && <Maquete />}
       <nav className="abas" aria-label={t('Páginas', 'Pages', 'Páginas')}>
         <a href="#/" aria-current={pagina === 'ler' ? 'page' : undefined}>{t('Ler mensagem', 'Read a message', 'Leer un mensaje')}</a>
         <a href="#/cai" aria-current={pagina === 'cai' ? 'page' : undefined}>{t('Já caí, e agora?', 'I already fell for it', 'Ya caí, ¿y ahora?')}</a>
