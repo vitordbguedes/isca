@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Autoria, FaixaAutoral } from './Assinatura.tsx'
 import { Cai } from './Cai.tsx'
 import { Envia } from './Envia.tsx'
 import { Leitor } from './Leitor.tsx'
@@ -30,7 +31,10 @@ export function App() {
       <header className="topo">
         <div className="marca">
           <a className="portfolio" href="https://vitordbguedes.github.io/vitor-guedes-portfolio/">{t('Portfólio', 'Portfolio', 'Portafolio')}</a>
-          <p className="nome">Isca</p>
+          <p className="nome-linha">
+            <span className="nome">Isca</span>
+            <Autoria />
+          </p>
         </div>
         <div className="lang" role="group" aria-label={t('Idioma', 'Language', 'Idioma')}>
           {LINGUAS.map((id: Lingua) => (
@@ -52,6 +56,7 @@ export function App() {
       </main>
       <footer className="rodape">
         <p>{t('A leitura acontece no seu aparelho. A Isca lê mensagens em português do Brasil. A interface abre em português, inglês e espanhol.', 'The reading happens on your device. Isca reads messages in Brazilian Portuguese. The interface opens in Portuguese, English and Spanish.', 'La lectura ocurre en su aparato. Isca lee mensajes en portugués de Brasil. La interfaz abre en portugués, inglés y español.')}</p>
+        <FaixaAutoral />
       </footer>
     </>
   )
