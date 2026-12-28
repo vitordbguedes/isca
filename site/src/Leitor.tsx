@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ler, type LeituraCompleta } from '../../motor/ler.ts'
 import type { Achado, Contexto, Eixo } from '../../motor/tipos.ts'
+import { pedidoNu } from '../../motor/nu.ts'
 import { Anotada } from './Anotada.tsx'
+import { Autor } from './App.tsx'
+import { CenaLeitura } from './Cenas.tsx'
+import { ResumoEstudo } from './Estudo.tsx'
 import { RECEBIDAS } from './exemplos.ts'
 import { useLingua } from './lingua.tsx'
 
@@ -17,7 +21,7 @@ export function useCopia(): [boolean, (texto: string) => void] {
 }
 
 /** Campo de texto com as marcas por baixo. O que se edita e o que se lê ocupam o mesmo lugar. */
-export function Campo({ valor, mudar, leitura, foco, semPressao, rotulo, dica }: { valor: string; mudar: (v: string) => void; leitura: LeituraCompleta; foco: string | null; semPressao?: boolean; rotulo: string; dica: string }) {
+export function Campo({ valor, mudar, leitura, foco, rotulo, dica }: { valor: string; mudar: (v: string) => void; leitura: LeituraCompleta; foco: string | null; rotulo: string; dica: string }) {
   const area = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const a = area.current
@@ -26,8 +30,8 @@ export function Campo({ valor, mudar, leitura, foco, semPressao, rotulo, dica }:
     a.style.height = `${a.scrollHeight}px`
   }, [valor])
   return (
-    <div className={`campo ${valor.length > 260 ? 'campo-longo' : ''} ${semPressao ? 'campo-nu' : ''}`}>
-      <div className="campo-marcas" aria-hidden="true"><Anotada texto={valor} achados={leitura.achados} foco={foco} semPressao={semPressao ?? false} />{'\u200b'}</div>
+    <div className={`campo ${valor.length > 260 ? 'campo-longo' : ''}`}>
+      <div className="campo-marcas" aria-hidden="true"><Anotada texto={valor} achados={leitura.achados} foco={foco} />{'\u200b'}</div>
       <textarea ref={area} value={valor} onChange={(e) => mudar(e.target.value)} aria-label={rotulo} placeholder={dica} rows={3} maxLength={4000} spellCheck={false} data-testid="mensagem" />
     </div>
   )
@@ -62,7 +66,7 @@ export function Eixos({ leitura, foco, setFoco }: { leitura: LeituraCompleta; fo
         const links = e === 'prova' ? leitura.links : []
         return (
           <section key={e} className={`eixo eixo-${e}`} data-eixo={e}>
-            <h3>{nome}</h3>
+            <h2>{nome}</h2>
             {links.map((x) => <p key={x.inicio} className={`endereco ${['oficial', 'restrito'].includes(x.situacao) ? 'bom' : ''}`}><b>{x.host ?? t('link', 'link', 'enlace')}</b> {b(x.motivo)}</p>)}
             {l.length ? <Itens achados={l} foco={foco} setFoco={setFoco} /> : links.length ? null : <p className="vazio">{vazio}</p>}
           </section>
@@ -81,7 +85,8 @@ export function Veredito({ leitura }: { leitura: LeituraCompleta }) {
   }[leitura.nivel]
   return (
     <div className={`veredito v-${leitura.nivel}`} role="status" data-testid="veredito" data-nivel={leitura.nivel}>
-      <p>{frase}</p>
+      <b className="nota" aria-label={t(`Nota ${Math.round(leitura.chance * 100)} de 100`, `Score ${Math.round(leitura.chance * 100)} out of 100`, `Nota ${Math.round(leitura.chance * 100)} de 100`)}>{Math.round(leitura.chance * 100)}</b>
+      <p className="frase">{frase}</p>
       {leitura.golpe && <p className="roteiro">{t('Segue o roteiro: ', 'It follows the script: ', 'Sigue el guion: ')}<b>{b(leitura.golpe.nome)}</b>. {b(leitura.golpe.como)}</p>}
       {leitura.trava && !leitura.golpe && <p className="roteiro">{b(leitura.trava)}</p>}
     </div>
@@ -142,7 +147,7 @@ function Agora({ leitura }: { leitura: LeituraCompleta }) {
     : [leitura.golpe ? b(leitura.golpe.confira) : t('Fale com a empresa ou a pessoa por um caminho que você já tinha antes desta mensagem.', 'Contact the company or person through a path you already had before this message.', 'Hable con la empresa o la persona por un camino que usted ya tenía antes de este mensaje.'), t('Não responda, não abra o link e não ligue para o número que veio nela.', 'Do not reply, open the link or call the number that came with it.', 'No responda, no abra el enlace y no llame al número que vino en él.'), t('Antes de qualquer pagamento, mostre a mensagem para alguém.', 'Before any payment, show the message to someone.', 'Antes de cualquier pago, muestre el mensaje a alguien.')]
   return (
     <div className="agora">
-      <h3>{t('O que fazer agora', 'What to do now', 'Qué hacer ahora')}</h3>
+      <h2>{t('O que fazer agora', 'What to do now', 'Qué hacer ahora')}</h2>
       <ol>{passos.map((p) => <li key={p}>{p}</li>)}</ol>
       <div className="acoes">
         <button type="button" onClick={mandar}>{ok ? t('Copiado', 'Copied', 'Copiado') : t('Mandar para alguém de confiança', 'Send to someone you trust', 'Enviar a alguien de confianza')}</button>
@@ -162,7 +167,9 @@ export function Leitor() {
   const [print, setPrint] = useState<{ estado: 'parado' | 'lendo' | 'erro'; parte: number }>({ estado: 'parado', parte: 0 })
   const leitura = useMemo(() => ler(texto, ctx), [texto, ctx])
   const exemplo = RECEBIDAS.find((e) => e.texto === texto)
-  const temPressao = leitura.achados.some((a) => a.eixo === 'pressao')
+  const nua = useMemo(() => pedidoNu(leitura), [leitura])
+  const podeTirar = leitura.nivel !== 'sem-sinal' && nua.pedidos.length > 0
+  const semPressao = nu && podeTirar
 
   useEffect(() => {
     // Texto compartilhado pelo celular: o service worker guarda e a página busca, sem passar por endereço.
@@ -191,49 +198,66 @@ export function Leitor() {
   }
 
   return (
-    <div className="mesa" onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith('image/')); if (f) { e.preventDefault(); void lerPrint(f) } }}>
-      <div className="folha">
-        <div className="exemplos" role="group" aria-label={t('Exemplos', 'Samples', 'Ejemplos')}>
-          {RECEBIDAS.map((e) => <button key={e.id} type="button" aria-pressed={e.texto === texto} onClick={() => { setTexto(e.texto); setNu(false) }}>{b(e.nome)}</button>)}
+    <div onPaste={(e) => { const f = [...e.clipboardData.files].find((x) => x.type.startsWith('image/')); if (f) { e.preventDefault(); void lerPrint(f) } }}>
+      <section className="abre">
+        <div className="abre-texto">
+          <h1>Isca</h1>
+          <Autor />
+          <p className="tese">{t('O golpe e a promoção empurram do mesmo jeito. A Isca separa a pressa, o pedido e a prova.', 'Scams and promotions push the same way. Isca separates the rush, the request and the proof.', 'El fraude y la promoción empujan igual. Isca separa la prisa, el pedido y la prueba.')}</p>
         </div>
-        <Campo valor={texto} mudar={setTexto} leitura={leitura} foco={foco} semPressao={nu} rotulo={t('Mensagem recebida', 'Message received', 'Mensaje recibido')} dica={t('Cole aqui a mensagem', 'Paste the message here', 'Pegue aquí el mensaje')} />
-        {l !== 'pt' && exemplo && <p className="traducao">{l === 'es' ? exemplo.es : exemplo.en}</p>}
-        <div className="ferramentas">
-          <button type="button" onClick={() => setTexto('')}>{t('Limpar', 'Clear', 'Limpiar')}</button>
-          <label className="arquivo">{print.estado === 'lendo' ? t(`Lendo o print, ${Math.round(print.parte * 100)}%`, `Reading the screenshot, ${Math.round(print.parte * 100)}%`, `Leyendo la captura, ${Math.round(print.parte * 100)}%`) : t('Ler um print', 'Read a screenshot', 'Leer una captura')}<input type="file" accept="image/*" onChange={(e) => { void lerPrint(e.target.files?.[0]); e.target.value = '' }} /></label>
-          {temPressao && <button type="button" aria-pressed={nu} onClick={() => setNu(!nu)}>{nu ? t('Voltar a pressão', 'Bring the pressure back', 'Devolver la presión') : t('Tirar a pressão', 'Remove the pressure', 'Quitar la presión')}</button>}
+        <CenaLeitura leitura={leitura} />
+        <div className="painel leitor">
+          <div className="exemplos" role="group" aria-label={t('Exemplos', 'Samples', 'Ejemplos')}>
+            {RECEBIDAS.map((e) => <button key={e.id} type="button" aria-pressed={e.texto === texto} onClick={() => { setTexto(e.texto); setNu(false) }}>{b(e.nome)}</button>)}
+          </div>
+          {semPressao ? (
+            <div className="nua" data-testid="nua">
+              <p>{t('Sem a pressão, a mensagem só diz isto:', 'Without the pressure, all the message says is:', 'Sin la presión, el mensaje solo dice esto:')}</p>
+              <ul>{nua.pedidos.map((p) => <li key={p.pt}>{b(p)}</li>)}</ul>
+              {nua.tirado.length > 0 && <p className="tirado">{t('Saiu: ', 'Removed: ', 'Salió: ')}{nua.tirado.map((x) => <del key={x}>{x}</del>)}</p>}
+            </div>
+          ) : <Campo valor={texto} mudar={setTexto} leitura={leitura} foco={foco} rotulo={t('Mensagem recebida', 'Message received', 'Mensaje recibido')} dica={t('Cole aqui a mensagem que você recebeu', 'Paste the message you received', 'Pegue aquí el mensaje que recibió')} />}
+          {l !== 'pt' && exemplo && !semPressao && <p className="traducao">{l === 'es' ? exemplo.es : exemplo.en}</p>}
+          <div className="ferramentas">
+            {podeTirar && <button type="button" className="forte" aria-pressed={semPressao} onClick={() => setNu(!nu)}>{semPressao ? t('Voltar à mensagem', 'Back to the message', 'Volver al mensaje') : t('Tirar a pressão', 'Remove the pressure', 'Quitar la presión')}</button>}
+            <label className="arquivo">{print.estado === 'lendo' ? t(`Lendo o print, ${Math.round(print.parte * 100)}%`, `Reading the screenshot, ${Math.round(print.parte * 100)}%`, `Leyendo la captura, ${Math.round(print.parte * 100)}%`) : t('Ler um print', 'Read a screenshot', 'Leer una captura')}<input type="file" accept="image/*" onChange={(e) => { void lerPrint(e.target.files?.[0]); e.target.value = '' }} /></label>
+            <button type="button" onClick={() => { setTexto(''); setNu(false) }}>{t('Limpar', 'Clear', 'Limpiar')}</button>
+          </div>
+          {print.estado === 'erro' && <p className="aviso">{t('Não consegui ler esse print. Tente recortar só a mensagem.', 'I could not read that screenshot. Try cropping to the message.', 'No pude leer esa captura. Intente recortar solo el mensaje.')}</p>}
+          {!leitura.legivel && texto.trim().length > 12 && <p className="aviso">{t('Eu leio português do Brasil. Este texto é curto demais ou está em outra língua, então a leitura pode errar.', 'I read Brazilian Portuguese. This text is too short or in another language, so the reading may be wrong.', 'Leo portugués de Brasil. Este texto es demasiado corto o está en otra lengua, así que la lectura puede fallar.')}</p>}
+          {texto.trim() ? <Veredito leitura={leitura} /> : <p className="vazio">{t('Cole uma mensagem ou escolha um exemplo.', 'Paste a message or pick a sample.', 'Pegue un mensaje o elija un ejemplo.')}</p>}
         </div>
-        {print.estado === 'erro' && <p className="aviso">{t('Não consegui ler esse print. Tente recortar só a mensagem.', 'I could not read that screenshot. Try cropping to the message.', 'No pude leer esa captura. Pruebe recortar solo el mensaje.')}</p>}
-        {!leitura.legivel && texto.trim().length > 12 && <p className="aviso">{t('Eu leio português do Brasil. Este texto é curto demais ou está em outra língua, então a leitura pode errar.', 'I read Brazilian Portuguese. This text is too short or in another language, so the reading may be wrong.', 'Leo portugués de Brasil. Este texto es demasiado corto o está en otra lengua, así que la lectura puede fallar.')}</p>}
-        <fieldset className="contexto">
-          <legend>{t('O que só você sabe', 'What only you know', 'Lo que solo usted sabe')}</legend>
-          <label>{t('Quem mandou', 'Sender', 'Quién lo envió')}
-            <select value={ctx.remetente ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, remetente: e.target.value as NonNullable<Contexto['remetente']> })}>
-              <option value="nao-sei">{t('não sei dizer', 'not sure', 'no sé decir')}</option>
-              <option value="desconhecido">{t('número que não conheço', 'a number I do not know', 'un número que no conozco')}</option>
-              <option value="contato">{t('contato salvo', 'a saved contact', 'un contacto guardado')}</option>
-            </select>
-          </label>
-          <label>{t('Você esperava por ela?', 'Were you expecting it?', '¿Lo esperaba?')}
-            <select value={ctx.esperava ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, esperava: e.target.value as NonNullable<Contexto['esperava']> })}>
-              <option value="nao-sei">{t('não sei dizer', 'not sure', 'no sé decir')}</option>
-              <option value="nao">{t('não', 'no', 'no')}</option>
-              <option value="sim">{t('sim', 'yes', 'sí')}</option>
-            </select>
-          </label>
-        </fieldset>
-        <p className="privado">{t('O texto não sai do seu aparelho. Não há servidor.', 'The text never leaves your device. There is no server.', 'El texto no sale de su aparato. No hay servidor.')}</p>
-      </div>
-      <div className="margem">
-        {texto.trim() ? (
-          <>
-            <Veredito leitura={leitura} />
-            <Eixos leitura={leitura} foco={foco} setFoco={setFoco} />
+      </section>
+      <p className="privado">{t('O texto não sai do seu aparelho. Não há servidor nem cadastro.', 'The text never leaves your device. No server, no sign-up.', 'El texto no sale de su aparato. No hay servidor ni registro.')}</p>
+      {texto.trim() && (
+        <section className="resultado">
+          <Eixos leitura={leitura} foco={foco} setFoco={setFoco} />
+          <div className="duas">
             <Agora leitura={leitura} />
-            <Conta leitura={leitura} />
-          </>
-        ) : <p className="vazio">{t('Cole uma mensagem ou escolha um exemplo.', 'Paste a message or pick a sample.', 'Pegue un mensaje o elija un ejemplo.')}</p>}
-      </div>
+            <div>
+              <h2>{t('O que só você sabe', 'What only you know', 'Lo que solo usted sabe')}</h2>
+              <div className="contexto">
+                <label>{t('Quem mandou', 'Sender', 'Quién lo envió')}
+                  <select value={ctx.remetente ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, remetente: e.target.value as NonNullable<Contexto['remetente']> })}>
+                    <option value="nao-sei">{t('não sei dizer', 'not sure', 'no lo sé')}</option>
+                    <option value="desconhecido">{t('número que não conheço', 'a number I do not know', 'un número que no conozco')}</option>
+                    <option value="contato">{t('contato salvo', 'a saved contact', 'un contacto guardado')}</option>
+                  </select>
+                </label>
+                <label>{t('Você esperava por ela?', 'Were you expecting it?', '¿Lo esperaba?')}
+                  <select value={ctx.esperava ?? 'nao-sei'} onChange={(e) => setCtx({ ...ctx, esperava: e.target.value as NonNullable<Contexto['esperava']> })}>
+                    <option value="nao-sei">{t('não sei dizer', 'not sure', 'no lo sé')}</option>
+                    <option value="nao">{t('não', 'no', 'no')}</option>
+                    <option value="sim">{t('sim', 'yes', 'sí')}</option>
+                  </select>
+                </label>
+              </div>
+              <Conta leitura={leitura} />
+            </div>
+          </div>
+        </section>
+      )}
+      <ResumoEstudo />
     </div>
   )
 }

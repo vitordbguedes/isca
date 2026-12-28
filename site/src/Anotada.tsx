@@ -17,12 +17,12 @@ export function pedacos(texto: string, achados: Achado[]): Pedaco[] {
 }
 
 /** O texto com as marcas. Cada eixo tem um traço próprio, para a cor nunca ser a única pista. */
-export function Anotada({ texto, achados, foco, semPressao }: { texto: string; achados: Achado[]; foco?: string | null; semPressao?: boolean }) {
+export function Anotada({ texto, achados, foco }: { texto: string; achados: Achado[]; foco?: string | null }) {
   const ps = useMemo(() => pedacos(texto, achados), [texto, achados])
   return ps.map((p): ReactNode => {
     const s = texto.slice(p.inicio, p.fim)
     if (!p.ids.length) return s
-    const classe = ['m', ...[...p.tipos].map((t) => `m-${t}`), foco && p.ids.includes(foco) ? 'm-foco' : '', semPressao && p.tipos.has('pressao') && !p.tipos.has('pedido') ? 'm-some' : ''].filter(Boolean).join(' ')
+    const classe = ['m', ...[...p.tipos].map((t) => `m-${t}`), foco && p.ids.includes(foco) ? 'm-foco' : ''].filter(Boolean).join(' ')
     return <mark key={p.inicio} className={classe}>{s}</mark>
   })
 }

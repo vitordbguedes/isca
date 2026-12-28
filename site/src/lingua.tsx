@@ -18,6 +18,8 @@ function primeira(): Lingua {
     try { localStorage.setItem('vg-lang', q) } catch { /* armazenamento bloqueado */ }
     return q
   }
+  // O portfólio também fala italiano e francês; aqui a língua mais próxima é o inglês.
+  if (q === 'it' || q === 'fr') return 'en'
   let g: string | null = null
   try { g = localStorage.getItem('vg-lang') } catch { /* armazenamento bloqueado */ }
   return ehLingua(g) ? g : 'pt'
