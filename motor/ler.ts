@@ -5,7 +5,7 @@ import { NADA_PEDE, PEDIDO_FORTE, REGRAS } from './sinais.ts'
 import { aplanar, pareceportugues, unir, voltar, type Plano } from './texto.ts'
 import type { Achado, Bi, Contexto, Eixo, Leitura, Nivel } from './tipos.ts'
 
-const bi = (pt: string, en: string): Bi => ({ pt, en })
+const bi = (pt: string, en: string, es: string): Bi => ({ pt, en, es })
 
 /**
  * O que a pessoa sabe e a mensagem não conta. Não há base pública para aprender estes valores:
@@ -40,9 +40,9 @@ export function sinaisDe(texto: string): { plano: Plano; ids: string[]; combinac
 
 /** Pedidos que nunca são legítimos numa mensagem. Aqui a regra manda, não o modelo. */
 function travar(s: Set<string>, imita: boolean): Bi | null {
-  if (s.has('dar-codigo') && !s.has('protege-codigo')) return bi('Pede código ou senha. Nenhuma empresa precisa que você mande isso.', 'It asks for a code or password. No company needs you to send that.')
-  if (imita) return bi('O link usa o nome de uma marca, mas o endereço não é dela.', 'The link uses a brand name, but the address is not theirs.')
-  if (s.has('instalar') && (s.has('ameaca') || s.has('alarme') || s.has('autoridade'))) return bi('Assusta e pede para instalar um programa. É assim que tomam o controle do aparelho.', 'It scares you and asks you to install software. That is how they take over a device.')
+  if (s.has('dar-codigo') && !s.has('protege-codigo')) return bi('Pede código ou senha. Nenhuma empresa precisa que você mande isso.', 'It asks for a code or password. No company needs you to send that.', 'Pide un código o una contraseña. Ninguna empresa necesita que usted envíe eso.')
+  if (imita) return bi('O link usa o nome de uma marca, mas o endereço não é dela.', 'The link uses a brand name, but the address is not theirs.', 'El enlace usa el nombre de una marca, pero la dirección no es de ella.')
+  if (s.has('instalar') && (s.has('ameaca') || s.has('alarme') || s.has('autoridade'))) return bi('Assusta e pede para instalar um programa. É assim que tomam o controle do aparelho.', 'It scares you and asks you to install software. That is how they take over a device.', 'Asusta y pide instalar un programa. Así toman el control del aparato.')
   return null
 }
 
