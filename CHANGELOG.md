@@ -1,5 +1,11 @@
 # Mudanças
 
+## 1.2.0, 29/12/2026
+
+- Botão para colar a própria mensagem no leitor e na página de marcas.
+- Treino montado com as mensagens de quem acessa, para jogar ou mandar por link. O texto vai depois do `#` do endereço, que não chega a servidor nenhum.
+- Símbolo novo de autoria e imagem de compartilhamento.
+
 ## 1.1.0, 28/12/2026
 
 - "Tirar a pressão" mostra o pedido que sobra. Antes só apagava as marcas.

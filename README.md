@@ -2,7 +2,7 @@
 
 O golpe e a promoção empurram do mesmo jeito. A Isca lê uma mensagem em português e separa três coisas: como ela empurra, o que ela pede e o que dá para conferir. Serve para quem recebe e para quem envia.
 
-Projeto de Vitor Guedes. MVP, sem usuários ainda.
+MVP, sem usuários ainda.
 
 ## O problema
 
@@ -18,7 +18,7 @@ Ensinar a desconfiar resolve metade. A outra metade é a marca parar de escrever
 | Ler | quem recebe | Mensagem marcada, nota aberta, roteiro do golpe e o botão que tira a pressão e mostra só o pedido. Lê print no próprio aparelho |
 | Já caí | quem perdeu dinheiro ou acesso | Passos em ordem, prazo de 80 dias do Pix, links oficiais, textos prontos e lembrete no calendário |
 | Marcas | quem envia | Trocas que se aceitam uma a uma, nota antes e depois, e a campanha inteira em CSV, com peso pelo volume |
-| Treino | qualquer pessoa | Dez mensagens. Conta o golpe que passou e a mensagem boa recusada |
+| Treino | qualquer pessoa | Dez mensagens prontas ou um treino com as suas, para jogar ou mandar por link. Conta o golpe que passou e a mensagem boa recusada |
 | Evidência | quem avalia | Método, medidas, erros e limites |
 
 O texto não sai do aparelho: não há servidor, conta nem medição de acesso.

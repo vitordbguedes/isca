@@ -1,6 +1,6 @@
 {
   "name": "isca",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Lê mensagens suspeitas em português: mostra como a mensagem empurra, o que ela pede e o que dá para conferir. Para quem recebe e para quem envia.",

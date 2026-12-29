@@ -5,7 +5,7 @@ import { aplicar, chave, revisar } from '../../motor/revisar.ts'
 import type { Nivel } from '../../motor/tipos.ts'
 import { Curvas } from './Cenas.tsx'
 import { ENVIADAS } from './exemplos.ts'
-import { Campo, useCopia } from './Leitor.tsx'
+import { Campo, Colar, useCopia } from './Leitor.tsx'
 import { useLingua } from './lingua.tsx'
 
 const LOTE = `mensagem;volume\n${ENVIADAS.map((e, i) => `"${e.texto}";${[42000, 180000, 9500, 61000][i]}`).join('\n')}\n"Seu pedido final 2231, feito em 12/12, saiu para entrega. Acompanhe em Meus pedidos, no nosso app.";58000`
@@ -43,7 +43,7 @@ export function Marcas() {
           {l !== 'pt' && exemplo && <p className="traducao">{l === 'es' ? exemplo.es : exemplo.en}</p>}
           <p className={`de-para v-${depois.nivel}`} role="status" data-testid="depara"><span>{t('Antes', 'Before', 'Antes')} <b>{Math.round(r.antes.chance * 100)}</b> {nivel(r.antes.nivel)}</span><span>{t('Depois', 'After', 'Después')} <b>{Math.round(depois.chance * 100)}</b> {nivel(depois.nivel)}</span></p>
           <p className="sugerido" lang="pt-BR" data-testid="sugerido">{novo}</p>
-          <div className="ferramentas"><button type="button" className="forte" onClick={() => copiar(novo)}>{ok ? t('Copiado', 'Copied', 'Copiado') : t('Copiar o texto novo', 'Copy the new text', 'Copiar el texto nuevo')}</button><button type="button" onClick={() => mudar('')}>{t('Limpar', 'Clear', 'Limpiar')}</button></div>
+          <div className="ferramentas">{(exemplo || !texto) && <Colar rotulo={t('Colar a minha', 'Paste mine', 'Pegar el mío')} por={mudar} />}<button type="button" className={exemplo ? '' : 'forte'} disabled={!novo} onClick={() => copiar(novo)}>{ok ? t('Copiado', 'Copied', 'Copiado') : t('Copiar o texto novo', 'Copy the new text', 'Copiar el texto nuevo')}</button><button type="button" onClick={() => mudar('')}>{t('Limpar', 'Clear', 'Limpiar')}</button></div>
         </div>
         <section className="trocas">
           <h2>{r.trocas.length ? t('Aceite só o que fizer sentido', 'Accept only what makes sense', 'Acepte solo lo que tenga sentido') : t('Nada a trocar', 'Nothing to change', 'Nada que cambiar')}</h2>

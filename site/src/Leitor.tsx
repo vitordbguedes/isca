@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { ler, type LeituraCompleta } from '../../motor/ler.ts'
 import type { Achado, Contexto, Eixo } from '../../motor/tipos.ts'
 import { pedidoNu } from '../../motor/nu.ts'
 import { Anotada } from './Anotada.tsx'
-import { Autor } from './App.tsx'
 import { CenaLeitura } from './Cenas.tsx'
 import { ResumoEstudo } from './Estudo.tsx'
 import { RECEBIDAS } from './exemplos.ts'
@@ -18,6 +17,18 @@ export function useCopia(): [boolean, (texto: string) => void] {
     })
   }
   return [ok, copiar]
+}
+
+/** Lê a área de transferência. Se o navegador não deixar, esvazia o campo e põe o cursor nele. */
+export function Colar({ rotulo, por }: { rotulo: string; por: (s: string) => void }) {
+  const colar = async (e: MouseEvent<HTMLButtonElement>) => {
+    const campo = e.currentTarget.closest('.painel')
+    let s = ''
+    try { s = (await navigator.clipboard.readText()).trim().slice(0, 4000) } catch { /* sem permissão */ }
+    por(s)
+    setTimeout(() => campo?.querySelector('textarea')?.focus())
+  }
+  return <button type="button" className="forte" onClick={(e) => void colar(e)}>{rotulo}</button>
 }
 
 /** Campo de texto com as marcas por baixo. O que se edita e o que se lê ocupam o mesmo lugar. */
@@ -202,7 +213,6 @@ export function Leitor() {
       <section className="abre">
         <div className="abre-texto">
           <h1>Isca</h1>
-          <Autor />
           <p className="tese">{t('O golpe e a promoção empurram do mesmo jeito. A Isca separa a pressa, o pedido e a prova.', 'Scams and promotions push the same way. Isca separates the rush, the request and the proof.', 'El fraude y la promoción empujan igual. Isca separa la prisa, el pedido y la prueba.')}</p>
         </div>
         <CenaLeitura leitura={leitura} />
@@ -219,9 +229,10 @@ export function Leitor() {
           ) : <Campo valor={texto} mudar={setTexto} leitura={leitura} foco={foco} rotulo={t('Mensagem recebida', 'Message received', 'Mensaje recibido')} dica={t('Cole aqui a mensagem que você recebeu', 'Paste the message you received', 'Pegue aquí el mensaje que recibió')} />}
           {l !== 'pt' && exemplo && !semPressao && <p className="traducao">{l === 'es' ? exemplo.es : exemplo.en}</p>}
           <div className="ferramentas">
-            {podeTirar && <button type="button" className="forte" aria-pressed={semPressao} onClick={() => setNu(!nu)}>{semPressao ? t('Voltar à mensagem', 'Back to the message', 'Volver al mensaje') : t('Tirar a pressão', 'Remove the pressure', 'Quitar la presión')}</button>}
+            {(exemplo || !texto) && <Colar rotulo={t('Colar a minha', 'Paste mine', 'Pegar el mío')} por={(s) => { setTexto(s); setNu(false) }} />}
+            {podeTirar && <button type="button" className={exemplo ? '' : 'forte'} aria-pressed={semPressao} onClick={() => setNu(!nu)}>{semPressao ? t('Voltar à mensagem', 'Back to the message', 'Volver al mensaje') : t('Tirar a pressão', 'Remove the pressure', 'Quitar la presión')}</button>}
             <label className="arquivo">{print.estado === 'lendo' ? t(`Lendo o print, ${Math.round(print.parte * 100)}%`, `Reading the screenshot, ${Math.round(print.parte * 100)}%`, `Leyendo la captura, ${Math.round(print.parte * 100)}%`) : t('Ler um print', 'Read a screenshot', 'Leer una captura')}<input type="file" accept="image/*" onChange={(e) => { void lerPrint(e.target.files?.[0]); e.target.value = '' }} /></label>
-            <button type="button" onClick={() => { setTexto(''); setNu(false) }}>{t('Limpar', 'Clear', 'Limpiar')}</button>
+            {texto && <button type="button" onClick={() => { setTexto(''); setNu(false) }}>{t('Limpar', 'Clear', 'Limpiar')}</button>}
           </div>
           {print.estado === 'erro' && <p className="aviso">{t('Não consegui ler esse print. Tente recortar só a mensagem.', 'I could not read that screenshot. Try cropping to the message.', 'No pude leer esa captura. Intente recortar solo el mensaje.')}</p>}
           {!leitura.legivel && texto.trim().length > 12 && <p className="aviso">{t('Eu leio português do Brasil. Este texto é curto demais ou está em outra língua, então a leitura pode errar.', 'I read Brazilian Portuguese. This text is too short or in another language, so the reading may be wrong.', 'Leo portugués de Brasil. Este texto es demasiado corto o está en otra lengua, así que la lectura puede fallar.')}</p>}

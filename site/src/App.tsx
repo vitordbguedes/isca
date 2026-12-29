@@ -11,7 +11,7 @@ const PAGINAS = ['ler', 'cai', 'marcas', 'treino', 'estudo'] as const
 type Pagina = (typeof PAGINAS)[number]
 
 function paginaDe(hash: string): Pagina {
-  const h = hash.replace(/^#\/?/, '')
+  const h = hash.replace(/^#\/?/, '').replace(/\?.*$/, '')
   // `envia` era o endereço antigo da página de marcas.
   return h === 'envia' ? 'marcas' : (PAGINAS.find((p) => p === h) ?? 'ler')
 }
@@ -33,7 +33,7 @@ export function App() {
     <>
       <a className="pular" href="#conteudo" onClick={(e) => { e.preventDefault(); document.getElementById('conteudo')?.focus() }}>{t('Pular para o conteúdo', 'Skip to content', 'Saltar al contenido')}</a>
       <header className="topo">
-        <a className="volta" href={l === 'pt' ? PORTFOLIO : `${PORTFOLIO}${l}/`}><Simbolo lado={24} /><span>Vitor Guedes</span></a>
+        <a className="volta" href={l === 'pt' ? PORTFOLIO : `${PORTFOLIO}${l}/`}><Simbolo lado={26} /><span>{t('Portfólio', 'Portfolio', 'Portafolio')}</span></a>
         <nav className="abas" aria-label={t('Páginas', 'Pages', 'Páginas')}>
           {PAGINAS.map((p) => <a key={p} href={p === 'ler' ? '#/' : `#/${p}`} aria-current={pagina === p ? 'page' : undefined}>{nomes[p]}</a>)}
         </nav>
@@ -50,9 +50,4 @@ export function App() {
       <Rodape />
     </>
   )
-}
-
-export function Autor() {
-  const { t } = useLingua()
-  return <p className="autor"><Simbolo lado={16} /> {t('Projeto de Vitor Guedes', 'A project by Vitor Guedes', 'Proyecto de Vitor Guedes')}</p>
 }

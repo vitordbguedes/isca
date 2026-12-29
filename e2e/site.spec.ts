@@ -111,6 +111,52 @@ test('o treino vai até o fim e conta os dois erros', async ({ page }) => {
   await expect(page.getByTestId('treino-fim')).toContainText('pegou 5 de 5 golpes e recusou 5 de 5 mensagens verdadeiras')
 })
 
+test('cola a mensagem de quem acessa', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  for (const rota of ['', 'marcas']) {
+    await abrir(page, rota)
+    await page.evaluate(() => navigator.clipboard.writeText('Oi, aqui é do banco. Me passa o código que chegou por SMS agora.'))
+    await page.getByRole('button', { name: 'Colar a minha' }).click()
+    await expect(page.getByTestId('mensagem')).toHaveValue(/código que chegou/)
+  }
+  await context.clearPermissions()
+  await abrir(page)
+  await page.getByRole('button', { name: 'Colar a minha' }).click()
+  await expect(page.getByTestId('mensagem')).toHaveValue('')
+  await expect(page.getByTestId('mensagem')).toBeFocused()
+})
+
+test('monta um treino, joga e abre pelo link', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await abrir(page, 'treino')
+  await page.getByLabel('Mensagem', { exact: true }).fill('Sua conta será bloqueada hoje. Acesse conta.example')
+  await page.getByRole('button', { name: 'Adicionar como golpe' }).click()
+  await page.getByLabel('Mensagem', { exact: true }).fill('Reunião às 15h, ação & café ☕')
+  await page.getByRole('button', { name: 'Adicionar como verdadeira' }).click()
+  expect(await new AxeBuilder({ page }).analyze().then((r) => r.violations.map((v) => v.id))).toEqual([])
+  await page.getByRole('button', { name: 'Copiar o link do treino' }).click()
+  const link = await page.evaluate(() => navigator.clipboard.readText())
+  await page.getByRole('button', { name: 'Jogar este treino' }).click()
+  await expect(page.locator('.origem')).toContainText('1 de 2')
+  await page.goto('about:blank')
+  await page.goto(link)
+  for (let i = 0; i < 2; i++) {
+    const golpe = await page.getByTestId('treino-msg').textContent().then((x) => x!.includes('bloqueada'))
+    await page.getByRole('button', { name: golpe ? 'É golpe' : 'É verdadeira', exact: true }).click()
+    await page.getByRole('button', { name: /Próxima|Ver o resultado/ }).click()
+  }
+  await expect(page.getByTestId('treino-fim')).toContainText('pegou 1 de 1 golpes e recusou 0 de 1')
+})
+
+test('o nome completo só aparece no rodapé', async ({ page }) => {
+  for (const r of ROTAS) {
+    await abrir(page, r)
+    await expect(page.locator('h1')).toHaveCount(1)
+    expect(await page.locator('header, main').allInnerTexts().then((x) => x.join(' '))).not.toContain('Vitor Guedes')
+    await expect(page.locator('footer')).toContainText('Vitor Guedes')
+  }
+})
+
 test('abre sem internet depois da primeira visita', async ({ page, context }) => {
   await abrir(page)
   await page.evaluate(() => navigator.serviceWorker.ready)

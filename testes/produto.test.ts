@@ -15,6 +15,7 @@ import { pedidoNu } from '../motor/nu.ts'
 import { agenda, CONFERIDO_EM, diasEntre, limiteMed, plano, SITUACOES, somarDias, textos } from '../motor/plano.ts'
 import { aplicar, chave, revisar } from '../motor/revisar.ts'
 import { ENVIADAS, RECEBIDAS } from '../site/src/exemplos.ts'
+import { desempacotar, empacotar } from '../site/src/meuTreino.ts'
 import { RODADA } from '../site/src/rodada.ts'
 
 const texto = (id: string) => RECEBIDAS.find((e) => e.id === id)!.texto
@@ -108,6 +109,16 @@ describe('treino', () => {
       expect(x.en && x.es && x.porque.es).toBeTruthy()
       for (const l of ler(x.texto).links) expect(l.host).toMatch(/\.example$/)
     }
+  })
+})
+
+describe('treino de quem acessa', () => {
+  it('vai e volta pelo link, com acento e emoji', () => {
+    const l = [{ id: 'a', golpe: true, texto: 'Ação já! ☕ 100% + grátis/hoje?' }, { id: 'b', golpe: false, texto: 'Oi' }]
+    expect(desempacotar(`#/treino?t=${empacotar(l)}`)!.map((x) => [x.golpe, x.texto])).toEqual(l.map((x) => [x.golpe, x.texto]))
+  })
+  it('link quebrado ou vazio não derruba a página', () => {
+    for (const h of ['#/treino', '#/treino?t=abc', '#/treino?t=W10', '#/treino?t=eyJhIjoxfQ', '#/treino?t=____']) expect(desempacotar(h), h).toBeNull()
   })
 })
 

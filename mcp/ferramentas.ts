@@ -11,7 +11,7 @@ const texto = z.string().min(1).max(4000)
 
 /** As mesmas regras do site, para um assistente usar. Só leitura: nenhuma ferramenta abre link nem envia nada. */
 export function criarServidor(): McpServer {
-  const s = new McpServer({ name: 'isca', version: '1.1.0' })
+  const s = new McpServer({ name: 'isca', version: '1.2.0' })
   const annotations = { readOnlyHint: true, openWorldHint: false }
 
   s.registerTool('ler_mensagem', { description: 'Lê uma mensagem recebida, em português do Brasil. Devolve nível, nota, sinais e o que ela pede sem a pressão. "sem-sinal" não garante que a mensagem é verdadeira.', inputSchema: { texto }, annotations }, async (a) => {
