@@ -1,5 +1,5 @@
 import medidas from '../../dados/medidas/evidencia.json' with { type: 'json' }
-import { REPO } from './Autoria.tsx'
+import { REPO, REPO_ABERTO } from './Autoria.tsx'
 import { Curvas } from './Cenas.tsx'
 import { useLingua } from './lingua.tsx'
 
@@ -97,7 +97,7 @@ export function Estudo() {
         <div>
           <h2>{t('Próximo passo', 'Next step', 'Próximo paso')}</h2>
           <p>{t('Testar o revisor em uma régua real de cobrança: metade recebe o texto atual, metade o revisado. Eu olharia pagamento em dia, chamados perguntando “é golpe?” e bloqueios do remetente.', 'Test the reviewer on a real collections flow: half get the current text, half the revised one. I would watch on-time payment, tickets asking “is this a scam?” and sender blocks.', 'Probar el revisor en un flujo real de cobranza: la mitad recibe el texto actual y la mitad el revisado. Miraría pago a tiempo, consultas de “¿es un fraude?” y bloqueos del remitente.')}</p>
-          <p><a href={doc('docs/metodologia.md')}>{t('Metodologia', 'Methodology', 'Metodología')}</a> · <a href={doc('docs/dados.md')}>{t('Fontes dos dados', 'Data sources', 'Fuentes de los datos')}</a> · <a href={doc('docs/decisoes')}>{t('Decisões', 'Decisions', 'Decisiones')}</a></p>
+          {REPO_ABERTO && <p><a href={doc('docs/metodologia.md')}>{t('Metodologia', 'Methodology', 'Metodología')}</a> · <a href={doc('docs/dados.md')}>{t('Fontes dos dados', 'Data sources', 'Fuentes de los datos')}</a> · <a href={doc('docs/decisoes')}>{t('Decisões', 'Decisions', 'Decisiones')}</a></p>}
         </div>
         <dl className="ficha">
           <div><dt>{t('Estado', 'Status', 'Estado')}</dt><dd>{t('MVP, sem usuários', 'MVP, no users yet', 'MVP, sin usuarios')}</dd></div>
@@ -106,7 +106,7 @@ export function Estudo() {
           <div><dt>Stack</dt><dd>TypeScript, React, Three.js, scikit-learn, Tesseract, MCP</dd></div>
           <div><dt>{t('Dados', 'Data', 'Datos')}</dt><dd>{t('públicos e escritos para o projeto', 'public and written for the project', 'públicos y escritos para el proyecto')}</dd></div>
           <div><dt>{t('Testes', 'Tests', 'Pruebas')}</dt><dd>{t('motor, plano, lote, MCP e navegador', 'engine, plan, batch, MCP and browser', 'motor, plan, lote, MCP y navegador')}</dd></div>
-          <div><dt>{t('Código', 'Code', 'Código')}</dt><dd><a href={REPO}>github.com/vitordbguedes/isca</a></dd></div>
+          {REPO_ABERTO && <div><dt>{t('Código', 'Code', 'Código')}</dt><dd><a href={REPO}>github.com/vitordbguedes/isca</a></dd></div>}
         </dl>
       </section>
     </div>

@@ -2,6 +2,8 @@ import { useLingua } from './lingua.tsx'
 
 export const PORTFOLIO = 'https://vitordbguedes.github.io/vitor-guedes-portfolio/'
 export const REPO = 'https://github.com/vitordbguedes/isca'
+/** Trocar para true quando o repositório ficar público: os links do código e dos documentos voltam. */
+export const REPO_ABERTO = false as boolean
 
 /** Símbolo de autoria de Vitor Guedes. O desenho é o mesmo em todos os projetos. */
 export function Simbolo({ lado = 22 }: { lado?: number }) {

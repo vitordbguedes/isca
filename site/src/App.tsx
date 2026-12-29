@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PORTFOLIO, REPO, Rodape, Simbolo } from './Autoria.tsx'
+import { PORTFOLIO, REPO, REPO_ABERTO, Rodape, Simbolo } from './Autoria.tsx'
 import { Cai } from './Cai.tsx'
 import { Estudo } from './Estudo.tsx'
 import { Leitor } from './Leitor.tsx'
@@ -41,7 +41,7 @@ export function App() {
           <div className="lang" role="group" aria-label={t('Idioma', 'Language', 'Idioma')}>
             {LINGUAS.map((id) => <button key={id} type="button" aria-pressed={l === id} onClick={() => mudar(id)}>{id.toUpperCase()}</button>)}
           </div>
-          <a className="codigo" href={REPO}>{t('Código', 'Code', 'Código')}</a>
+          {REPO_ABERTO && <a className="codigo" href={REPO}>{t('Código', 'Code', 'Código')}</a>}
         </div>
       </header>
       <main id="conteudo" tabIndex={-1}>

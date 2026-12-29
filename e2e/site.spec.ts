@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { REPO_ABERTO } from '../site/src/Autoria.tsx'
 
 const ROTAS = ['', 'cai', 'marcas', 'treino', 'estudo']
 const abrir = (p: Page, rota = '', lang = 'pt') => p.goto(`./?lang=${lang}#/${rota}`)
@@ -29,6 +30,16 @@ for (const lang of ['pt', 'en', 'es']) {
     }
   })
 }
+
+test('só aponta para o código quando o repositório está aberto', async ({ page }) => {
+  for (const r of ROTAS) {
+    await abrir(page, r)
+    await expect(page.locator('h1')).toHaveCount(1)
+    const links = await page.locator('a[href*="github.com"]').count()
+    if (!REPO_ABERTO) expect(links, r).toBe(0)
+    else expect(links, r).toBeGreaterThan(0)
+  }
+})
 
 test('italiano e francês do portfólio caem no inglês', async ({ page }) => {
   await abrir(page, '', 'it')

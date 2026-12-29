@@ -80,7 +80,7 @@ export function Marcas() {
             </div>
           </>
         )}
-        <p>{t('No repositório, o mesmo revisor roda na linha de comando e barra a mensagem no CI:', 'In the repository, the same reviewer runs on the command line and blocks the message in CI:', 'En el repositorio, el mismo revisor corre en la línea de comandos y frena el mensaje en CI:')} <code>node cli/isca.ts lote mensagens.csv --limite 51</code></p>
+        <p>{t('O mesmo revisor roda na linha de comando e barra a mensagem no CI:', 'The same reviewer runs on the command line and blocks the message in CI:', 'El mismo revisor corre en la línea de comandos y frena el mensaje en CI:')} <code>node cli/isca.ts lote mensagens.csv --limite 51</code></p>
       </section>
     </div>
   )
