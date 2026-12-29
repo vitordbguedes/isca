@@ -12,7 +12,7 @@
   },
   "site": "https://vitordbguedes.github.io/isca/",
   "repo": "https://github.com/vitordbguedes/isca",
-  "repo_publico": false,
+  "repo_publico": true,
   "dados": "reais",
   "numeros": [
     { "valor": "86,6%", "rotulo": { "pt": "de 201 golpes reais por SMS receberam alerta", "en": "of 201 real scam texts raised an alert", "es": "de 201 fraudes reales por SMS recibieron alerta", "it": "di 201 truffe reali via SMS hanno generato un avviso", "fr": "de 201 arnaques réelles par SMS ont déclenché une alerte" }, "fonte": "dados/medidas/evidencia.json, validação cruzada por família" },
