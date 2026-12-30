@@ -19,7 +19,7 @@ export default defineConfig({
     ...(process.env['CI'] ? [
       { name: 'iphone', use: { ...devices['iPhone 15'], launchOptions: {} } },
       { name: 'iphone-deitado', use: { ...devices['iPhone 15 landscape'], launchOptions: {} } },
-      { name: 'firefox-celular', use: { ...devices['Desktop Firefox'], viewport: { width: 412, height: 839 }, hasTouch: true, launchOptions: {} } },
+      { name: 'firefox-celular', use: { ...devices['Desktop Firefox'], viewport: { width: 412, height: 839 }, hasTouch: true, launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } } } },
     ] : []),
   ],
 })

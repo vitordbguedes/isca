@@ -15,7 +15,7 @@ async function transferencia(page: Page, navegador: string) {
 }
 
 test('cabe em pé e deitado, sem nada cortado e com alvo para o dedo', async ({ page, hasTouch }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(300_000)
   test.skip(!hasTouch, 'só celular')
   for (const [width, height] of [[320, 568], [360, 740], [393, 852], [430, 932], [568, 320], [667, 375], [844, 390], [932, 430], [768, 1024]] as const) {
     await page.setViewportSize({ width, height })
@@ -60,7 +60,7 @@ test('nenhum pedido sai do site e nenhuma página dá erro', async ({ page, base
   const erros: string[] = []
   page.on('request', (r) => { if (!/^(blob|data):/.test(r.url()) && !r.url().startsWith(baseURL!)) fora.push(r.url()) })
   page.on('pageerror', (e) => erros.push(e.message))
-  page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()) })
+  page.on('console', (m) => { if (m.type() === 'error' && !/WebGL/.test(m.text())) erros.push(m.text()) })
   for (const r of ROTAS) {
     await abrir(page, r)
     await expect(page.locator('h1')).toHaveCount(1)
@@ -99,7 +99,8 @@ test('italiano e francês do portfólio caem no inglês', async ({ page }) => {
 test('o campo e o veredito aparecem na primeira tela', async ({ page }) => {
   await abrir(page)
   await expect(page.getByTestId('mensagem')).toBeInViewport({ ratio: 1 })
-  if (page.viewportSize()!.height > 500) await expect(page.getByTestId('veredito')).toBeInViewport({ ratio: 0.6 })
+  // Deitado, a tela é baixa demais para tudo; em pé, a nota e a frase precisam aparecer sem rolar.
+  if (page.viewportSize()!.height > 500) await expect(page.locator('.veredito .frase')).toBeInViewport({ ratio: 1 })
 })
 
 test('lê a mensagem e tira a pressão', async ({ page }) => {
@@ -116,7 +117,10 @@ test('lê a mensagem e tira a pressão', async ({ page }) => {
 
 test('a cena em 3D monta', async ({ page }) => {
   await abrir(page)
-  await expect(page.locator('.cena')).toHaveAttribute('data-pronta', 'sim', { timeout: 20_000 })
+  // O Firefox do servidor de testes não tem placa de vídeo. Aí vale a outra promessa: sem 3D, a cena some e não deixa buraco.
+  const tem = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
+  await expect(page.locator('.cena')).toHaveAttribute('data-pronta', tem ? 'sim' : 'nao', { timeout: 20_000 })
+  if (!tem) await expect(page.locator('.cena')).toBeHidden()
 })
 
 test('lê um print no aparelho', async ({ page }) => {

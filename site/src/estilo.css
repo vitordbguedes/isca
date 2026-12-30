@@ -283,6 +283,19 @@ progress::-moz-progress-bar { background: var(--isca); }
   .alterna { grid-template-columns: 1fr; }
   .rodape { padding-left: 10px; padding-right: 10px; }
 }
+@media (max-width: 480px) {
+  .abre { padding-top: 110px; }
+  .abre h1 { font-size: 3.5rem; margin-bottom: 6px; }
+  .tese { margin-bottom: 8px; font-size: 1rem; line-height: 1.28; }
+  .leitor { padding-top: 6px; gap: 8px; }
+  .campo-marcas, .campo textarea { font-size: 1.06rem; line-height: 1.52; }
+  .veredito { padding-top: 12px; }
+  .veredito .nota { top: 13px; }
+  .frase { font-size: 1.2rem; }
+  .leitor .ferramentas > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .leitor .ferramentas { display: grid; grid-template-columns: 1fr 1fr; }
+  .leitor .ferramentas > * { justify-content: center; text-align: center; padding: 6px 8px; line-height: 1.2; }
+}
 @media (max-width: 420px) {
   .abas a { padding: 12px 7px; font-size: .95rem; }
   .contexto, .caso { grid-template-columns: 1fr; }
@@ -339,6 +352,8 @@ progress::-moz-progress-bar { background: var(--isca); }
   input[type="date"], input[type="time"] { appearance: none; min-width: 0; }
   input::-webkit-date-and-time-value { text-align: left; }
 }
+/* Aparelho sem WebGL: a cena some e o texto, que diz o mesmo, ocupa o lugar. */
+.cena[data-pronta="nao"], [data-pronta="nao"] .curvas-palco, [data-pronta="nao"] .curvas-eixo, .curvas-palco[data-pronta="nao"], .curvas-palco[data-pronta="nao"] + .curvas-eixo { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .montar { margin-top: 72px; }
