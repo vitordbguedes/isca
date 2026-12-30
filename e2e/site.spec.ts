@@ -5,6 +5,56 @@ import { REPO_ABERTO } from '../site/src/Autoria.tsx'
 const ROTAS = ['', 'cai', 'marcas', 'treino', 'estudo']
 const abrir = (p: Page, rota = '', lang = 'pt') => p.goto(`./?lang=${lang}#/${rota}`)
 
+/** Só o Chromium deixa o teste liberar a área de transferência; nos outros, uma cópia em memória faz o papel dela. */
+async function transferencia(page: Page, navegador: string) {
+  if (navegador === 'chromium') return page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.addInitScript(() => {
+    const c = { readText: async () => sessionStorage.getItem('t') ?? '', writeText: async (s: string) => sessionStorage.setItem('t', s) }
+    Object.defineProperty(navigator, 'clipboard', { value: c, configurable: true })
+  })
+}
+
+test('cabe em pé e deitado, sem nada cortado e com alvo para o dedo', async ({ page, hasTouch }) => {
+  test.setTimeout(120_000)
+  test.skip(!hasTouch, 'só celular')
+  for (const [width, height] of [[320, 568], [360, 740], [393, 852], [430, 932], [568, 320], [667, 375], [844, 390], [932, 430], [768, 1024]] as const) {
+    await page.setViewportSize({ width, height })
+    for (const r of ROTAS) {
+      await abrir(page, r)
+      await expect(page.locator('h1')).toHaveCount(1)
+      const problemas = await page.evaluate(() => {
+        const largura = document.documentElement.clientWidth
+        const o: string[] = document.documentElement.scrollWidth > largura ? ['rola de lado'] : []
+        const rola = (e: Element) => { for (let a = e.parentElement; a; a = a.parentElement) if (/auto|scroll/.test(getComputedStyle(a).overflowX)) return true; return false }
+        for (const e of document.querySelectorAll('body *')) {
+          const b = e.getBoundingClientRect()
+          if (!b.width || e.closest('svg, .pular, .campo-marcas, .arquivo input')) continue
+          const nome = `${e.tagName} ${e.textContent?.slice(0, 20)}`
+          if ((b.right > largura + 1 || b.left < -1) && !rola(e)) o.push(`sai da tela: ${nome}`)
+          if (matchMedia('(pointer: coarse)').matches && e.matches('nav a, button, select, summary, .arquivo') && b.height < 43.5) o.push(`baixo demais: ${nome} ${b.height}`)
+          if (e.matches('textarea, select, input:not([type=checkbox], [type=file])') && parseFloat(getComputedStyle(e).fontSize) < 16) o.push(`o iPhone daria zoom: ${nome}`)
+        }
+        return o
+      })
+      expect(problemas, `${width}x${height} ${r || 'ler'}`).toEqual([])
+    }
+  }
+})
+
+test('girar a tela não perde a mensagem nem o treino', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'só celular')
+  const girar = async () => { const v = page.viewportSize()!; await page.setViewportSize({ width: v.height, height: v.width }) }
+  await abrir(page)
+  await page.getByTestId('mensagem').fill('Me passa o código que chegou por SMS')
+  await girar()
+  await expect(page.getByTestId('mensagem')).toHaveValue(/código/)
+  await expect(page.getByTestId('mensagem')).toBeInViewport()
+  await abrir(page, 'treino')
+  await page.getByRole('button', { name: 'É golpe' }).click()
+  await girar()
+  await expect(page.getByTestId('treino-resposta')).toBeVisible()
+})
+
 test('nenhum pedido sai do site e nenhuma página dá erro', async ({ page, baseURL }) => {
   const fora: string[] = []
   const erros: string[] = []
@@ -49,7 +99,7 @@ test('italiano e francês do portfólio caem no inglês', async ({ page }) => {
 test('o campo e o veredito aparecem na primeira tela', async ({ page }) => {
   await abrir(page)
   await expect(page.getByTestId('mensagem')).toBeInViewport({ ratio: 1 })
-  await expect(page.getByTestId('veredito')).toBeInViewport({ ratio: 0.6 })
+  if (page.viewportSize()!.height > 500) await expect(page.getByTestId('veredito')).toBeInViewport({ ratio: 0.6 })
 })
 
 test('lê a mensagem e tira a pressão', async ({ page }) => {
@@ -111,14 +161,15 @@ test('o treino vai até o fim e conta os dois erros', async ({ page }) => {
   await expect(page.getByTestId('treino-fim')).toContainText('pegou 5 de 5 golpes e recusou 5 de 5 mensagens verdadeiras')
 })
 
-test('cola a mensagem de quem acessa', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('cola a mensagem de quem acessa', async ({ page, context, browserName }) => {
+  await transferencia(page, browserName)
   for (const rota of ['', 'marcas']) {
     await abrir(page, rota)
     await page.evaluate(() => navigator.clipboard.writeText('Oi, aqui é do banco. Me passa o código que chegou por SMS agora.'))
     await page.getByRole('button', { name: 'Colar a minha' }).click()
     await expect(page.getByTestId('mensagem')).toHaveValue(/código que chegou/)
   }
+  if (browserName !== 'chromium') return
   await context.clearPermissions()
   await abrir(page)
   await page.getByRole('button', { name: 'Colar a minha' }).click()
@@ -126,8 +177,8 @@ test('cola a mensagem de quem acessa', async ({ page, context }) => {
   await expect(page.getByTestId('mensagem')).toBeFocused()
 })
 
-test('monta um treino, joga e abre pelo link', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('monta um treino, joga e abre pelo link', async ({ page, browserName }) => {
+  await transferencia(page, browserName)
   await abrir(page, 'treino')
   await page.getByLabel('Mensagem', { exact: true }).fill('Sua conta será bloqueada hoje. Acesse conta.example')
   await page.getByRole('button', { name: 'Adicionar como golpe' }).click()

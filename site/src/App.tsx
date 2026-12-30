@@ -28,6 +28,11 @@ export function App() {
     addEventListener('hashchange', sync)
     return () => removeEventListener('hashchange', sync)
   }, [])
+  // Em tela estreita as abas rolam; a página aberta fica sempre à vista.
+  useEffect(() => {
+    const a = document.querySelector<HTMLElement>('.abas [aria-current]')
+    if (a?.parentElement) a.parentElement.scrollLeft = a.offsetLeft - (a.parentElement.clientWidth - a.offsetWidth) / 2
+  }, [pagina, l])
   const nomes: Record<Pagina, string> = { ler: t('Ler', 'Read', 'Leer'), cai: t('Já caí', 'I fell for it', 'Ya caí'), marcas: t('Marcas', 'Brands', 'Marcas'), treino: t('Treino', 'Training', 'Práctica'), estudo: t('Evidência', 'Evidence', 'Evidencia') }
   return (
     <>
